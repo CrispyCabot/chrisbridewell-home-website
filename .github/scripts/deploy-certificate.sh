@@ -10,7 +10,7 @@ stack_status() {
 }
 
 validation_records() {
-  aws cloudformation describe-stack-events --stack-name "$stack" --query StackEvents --output json 2>/dev/null |
+  { aws cloudformation describe-stack-events --stack-name "$stack" --query StackEvents --output json 2>/dev/null || echo '[]'; } |
     jq -r '
       (map(select(.ResourceType == "AWS::CloudFormation::Stack"
         and (.ResourceStatus | test("_IN_PROGRESS$"))

@@ -33,7 +33,7 @@ if [[ "$initial_status" != *_IN_PROGRESS || "$initial_status" == REVIEW_IN_PROGR
   deploy_pid=$!
 fi
 
-for _ in $(seq 1 90); do
+for _ in $(seq 1 180); do
   if [[ -n "$deploy_pid" ]] && ! kill -0 "$deploy_pid" 2>/dev/null; then
     wait "$deploy_pid"
     finish false
@@ -47,7 +47,7 @@ for _ in $(seq 1 90); do
   fi
 
   records=$(validation_records)
-  if [[ -n "$records" && "$status" == *_IN_PROGRESS ]]; then
+  if [[ -n "$records" && "$status" == *_IN_PROGRESS && "${WAIT_FOR_VALIDATION:-false}" != true ]]; then
     {
       echo "The certificate is waiting on DNS validation. Add these records at the DNS host, then re-run Deploy."
       echo '```'

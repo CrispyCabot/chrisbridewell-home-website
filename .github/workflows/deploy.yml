@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      wait_for_certificate:
+        description: Keep waiting while the certificate is pending DNS validation
+        type: boolean
+        default: false
 
 jobs:
   verify:
@@ -50,6 +55,8 @@ jobs:
       - name: Deploy certificate
         id: certificate
         run: .github/scripts/deploy-certificate.sh
+        env:
+          WAIT_FOR_VALIDATION: ${{ inputs.wait_for_certificate }}
 
       - name: Deploy infrastructure
         if: steps.certificate.outputs.pending != 'true'

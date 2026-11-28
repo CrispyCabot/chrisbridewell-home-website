@@ -27,7 +27,9 @@ finish() {
 }
 
 deploy_pid=''
-if [[ "$(stack_status)" != *_IN_PROGRESS ]]; then
+initial_status=$(stack_status)
+# REVIEW_IN_PROGRESS is a change set that was never executed, so deploying again is safe.
+if [[ "$initial_status" != *_IN_PROGRESS || "$initial_status" == REVIEW_IN_PROGRESS ]]; then
   (cd infrastructure && npx cdk deploy "$stack" --require-approval never) &
   deploy_pid=$!
 fi

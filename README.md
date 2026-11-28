@@ -47,13 +47,13 @@ job is skipped until this one-time setup is done:
 
 ## Domain
 
-`chrisbridewell.dev` and `www.chrisbridewell.dev` are served by the
-distribution with an ACM certificate. DNS stays at Namecheap:
+`chrisbridewell.dev` is served by the distribution with an ACM certificate
+(`www` joins later; see CLAUDE.md). DNS stays at Namecheap:
 
 1. On the first deploy the certificate waits on DNS validation. The Deploy
    run's summary lists the validation CNAME records and the run stops early.
    Add them at Namecheap, then run Deploy by hand with "Keep waiting while the
    certificate is pending" ticked, so it waits for ACM to validate.
-2. To send traffic here, point the apex at the distribution with an ALIAS
-   record and `www` with a CNAME, both to the stack's `DistributionDomainName`
-   output, replacing the old GitHub Pages records.
+2. To send traffic here, point the apex at the stack's
+   `DistributionDomainName` output with an ALIAS record, replacing the old
+   GitHub Pages records.

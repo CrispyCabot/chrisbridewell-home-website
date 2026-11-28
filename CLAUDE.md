@@ -58,9 +58,11 @@ GitHub Actions through an OIDC role. There is no API; the site is static.
 
 DNS for the apex is at Namecheap, not Route 53, and stays there. Subdomains
 such as `household-manager.` and `poster-editor.` are delegated from Namecheap
-to their own Route 53 zones and are untouched by this repo. The apex and `www`
-reach this site through an ALIAS (apex) and CNAME (`www`) at Namecheap pointing
-at the distribution. Until those are switched, the old GitHub Pages site keeps
+to their own Route 53 zones and are untouched by this repo. The apex reaches
+this site through an ALIAS at Namecheap pointing at the distribution. `www` is
+still a CNAME to `crispycabot.github.io`, and that target's CAA records allow
+only Let's Encrypt, DigiCert and Sectigo, so ACM can't issue for `www` until
+its CNAME points at the distribution; add it to `site-domain.ts` after that. Until those are switched, the old GitHub Pages site keeps
 serving the domain.
 
 ## Checks

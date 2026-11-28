@@ -8,8 +8,8 @@ export function Home() {
       <section className="intro">
         <h1>Hi, I'm Chris Bridewell.</h1>
         <p className="intro__lede">
-          I'm a software developer. In my spare time I build small web apps for my own household,
-          and two of them are live for anyone to use.
+          I'm a software developer. In my spare time I build small web apps, mostly for my own
+          household, and three of them are live for anyone to use.
         </p>
       </section>
 

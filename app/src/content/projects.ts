@@ -31,6 +31,14 @@ export const liveApps: Project[] = [
     liveUrl: 'https://poster-editor.chrisbridewell.dev',
     sourceUrl: `${GITHUB_URL}/poster-walls-editor`,
   },
+  {
+    name: 'AI Playground',
+    summary:
+      'A collection of small browser experiments. The first is City Walk, a third-person 3D walk around a small city where you can run, jump and crouch through a park, a parkour plaza and streets with traffic.',
+    stack: ['React', 'Three.js', 'CloudFront', 'CDK'],
+    liveUrl: 'https://ai-playground.chrisbridewell.dev',
+    sourceUrl: `${GITHUB_URL}/ai-playground`,
+  },
 ];
 
 export const earlierProjects: Project[] = [

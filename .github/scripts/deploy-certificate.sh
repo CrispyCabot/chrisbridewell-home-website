@@ -20,6 +20,11 @@ validation_records() {
     jq -r '.[]? | select(. != null) | "\(.Type) \(.Name) -> \(.Value)"' | sort -u
 }
 
+print_failures() {
+  aws cloudformation describe-stack-events --stack-name "$stack" --output text \
+    --query "StackEvents[?contains(ResourceStatus, 'FAILED')].[Timestamp, LogicalResourceId, ResourceStatusReason]" 2>/dev/null || true
+}
+
 finish() {
   echo "pending=$1" >> "$GITHUB_OUTPUT"
   exit 0
@@ -27,6 +32,7 @@ finish() {
 
 deploy_pid=''
 initial_status=$(stack_status)
+[[ "$initial_status" == *ROLLBACK* ]] && print_failures
 # REVIEW_IN_PROGRESS is a change set that was never executed, so deploying again is safe.
 if [[ "$initial_status" != *_IN_PROGRESS || "$initial_status" == REVIEW_IN_PROGRESS ]]; then
   (cd infrastructure && npx cdk deploy "$stack" --require-approval never) &
@@ -43,6 +49,7 @@ for _ in $(seq 1 180); do
   if [[ -z "$deploy_pid" && "$status" != *_IN_PROGRESS ]]; then
     [[ "$status" == CREATE_COMPLETE || "$status" == UPDATE_COMPLETE ]] && finish false
     echo "::error::$stack is $status"
+    print_failures
     exit 1
   fi
 

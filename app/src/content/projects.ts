@@ -32,10 +32,18 @@ export const liveApps: Project[] = [
     sourceUrl: `${GITHUB_URL}/poster-walls-editor`,
   },
   {
+    name: 'Open World Baseball Sim',
+    summary:
+      'A third-person 3D city to walk and drive around, with a ballpark where you pay for batting practice or buy the park. Hitting runs on real physics, with pitch types and a difficulty from 1 to 100. Optional accounts keep several save profiles, and there is an Android app and a Claude connector.',
+    stack: ['React', 'Three.js', 'Hono', 'DynamoDB', 'Lambda', 'Cognito', 'CDK'],
+    liveUrl: 'https://open-world-baseball-sim.chrisbridewell.dev',
+    sourceUrl: `${GITHUB_URL}/open-world-baseball-sim`,
+  },
+  {
     name: 'AI Playground',
     summary:
-      'A collection of small browser experiments. The first is City Walk, a third-person 3D walk around a small city where you can run, jump and crouch through a park, a parkour plaza and streets with traffic.',
-    stack: ['React', 'Three.js', 'CloudFront', 'CDK'],
+      'A home for small browser experiments. Its first one, City Walk, grew into Open World Baseball Sim and moved to its own site.',
+    stack: ['React', 'CloudFront', 'CDK'],
     liveUrl: 'https://ai-playground.chrisbridewell.dev',
     sourceUrl: `${GITHUB_URL}/ai-playground`,
   },

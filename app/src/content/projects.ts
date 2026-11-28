@@ -1,0 +1,65 @@
+import snakeImage from '../assets/snake.png';
+import tanksImage from '../assets/tanks.png';
+import tetrisImage from '../assets/tetris.png';
+import zombieImage from '../assets/zombieGame.png';
+import type { Project } from './Project.js';
+
+export const GITHUB_URL = 'https://github.com/CrispyCabot';
+
+export const liveApps: Project[] = [
+  {
+    name: 'Household Manager',
+    summary:
+      'A shared home base for a household: recurring tasks with reminders, shopping and checklist boards, shared notes and links, and a family calendar. Everyone in the household can see and edit it, on the web or in the Android app.',
+    stack: ['React', 'Hono', 'DynamoDB', 'Lambda', 'Cognito', 'CDK'],
+    liveUrl: 'https://household-manager.chrisbridewell.dev',
+    sourceUrl: `${GITHUB_URL}/household-manager`,
+  },
+  {
+    name: 'Poster Walls Editor',
+    summary:
+      'Plan a gallery wall before putting holes in it. Enter the wall, mark the doors, windows and outlets, then arrange framed posters to scale and print a sheet showing where each nail goes.',
+    stack: ['React', 'Hono', 'DynamoDB', 'Lambda', 'Cognito', 'CDK'],
+    liveUrl: 'https://poster-editor.chrisbridewell.dev',
+    sourceUrl: `${GITHUB_URL}/poster-walls-editor`,
+  },
+];
+
+export const earlierProjects: Project[] = [
+  {
+    name: 'Zombie Survival',
+    summary:
+      'A 2D survival game built with Python and pygame. Waves of zombies with random behavior, and a shop between waves for buying new weapons.',
+    stack: ['Python', 'pygame'],
+    sourceUrl: `${GITHUB_URL}/ZombieSurvival`,
+    image: zombieImage,
+    imageAlt: 'Zombie Survival title screen',
+  },
+  {
+    name: 'Tetris',
+    summary:
+      'The classic game, rebuilt from scratch, plus a mode with random shapes and fast changing colors.',
+    stack: ['Python', 'pygame'],
+    sourceUrl: `${GITHUB_URL}/Tetris`,
+    image: tetrisImage,
+    imageAlt: 'Tetris game board',
+  },
+  {
+    name: 'Tanks',
+    summary:
+      'A battle arena for a high school programming class. I wrote the game, each classmate wrote the logic for their own tank, and then they all fought it out.',
+    stack: ['Python', 'pygame'],
+    sourceUrl: `${GITHUB_URL}/Tanks`,
+    image: tanksImage,
+    imageAlt: 'Tanks battling in the arena',
+  },
+  {
+    name: 'Snake Royale',
+    summary:
+      'The same idea as Tanks, for snake. Everyone wrote their own snake, and the game could run as many as 150 of them against each other at once.',
+    stack: ['Python', 'pygame'],
+    sourceUrl: `${GITHUB_URL}/SnakeRoyale`,
+    image: snakeImage,
+    imageAlt: 'Many snakes competing on one board',
+  },
+];

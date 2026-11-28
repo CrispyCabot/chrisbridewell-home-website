@@ -1,0 +1,60 @@
+# chrisbridewell-home-website
+
+See [README.md](README.md) for layout, stack and the one-time deploy setup.
+Follow the global rules in CrispyCabot/agent-rules (CLAUDE.md). Pushing to
+`main` deploys automatically once the AWS variable and secret are set.
+
+## Structure
+
+Mirrors household-manager and poster-walls-editor: an npm workspaces repo with
+`app/` (React + Vite + react-router) and `infrastructure/` (CDK), deployed by
+GitHub Actions through an OIDC role. There is no API; the site is static.
+
+- Routes: `/` (intro, live apps, earlier projects), `/about`, and a catch-all
+  not-found page. CloudFront rewrites 403/404 to `index.html` so client
+  routing works on direct loads.
+- Content: `app/src/content/projects.ts`. Adding a project means adding an
+  entry there; a `liveUrl` adds an "Open app" button.
+- Images live in `app/src/assets/` and are imported, so Vite hashes their
+  names. The workflow publishes everything except `index.html` with a
+  one-year immutable cache, so never put changeable images in `app/public/`.
+- Styling: every colour, font, radius and shadow is a token in
+  `app/src/theme/theme.css`, matching household-manager's palette (warm
+  off-white, green accent, Inter and Manrope). `styles.css` names no colours.
+  Keep the look plain and close to the two apps.
+- Each TypeScript interface goes in its own file (`Project.ts`,
+  `ProjectCardProps.ts`, `BootstrapStackProps.ts`).
+
+## Content rules
+
+- No resume, and no link to one.
+- The old site (CrispyCabot/CrispyCabot.github.io, GitHub Pages) is the source
+  of the earlier projects, their screenshots, and the about page. Its "useful
+  links" bookmarks page was not carried over.
+
+## Infrastructure
+
+- `HomeWebsite`: S3 bucket (private, OAC) behind CloudFront. Deployed by CI.
+- `HomeWebsiteBootstrap`: the `HomeWebsiteGithubDeploy` role. Deployed by hand
+  once. It references the account's existing GitHub OIDC provider (owned by
+  PosterWallsBootstrap) instead of creating one, which would fail with
+  `EntityAlreadyExists`.
+- Every resource is tagged `project=chrisbridewell-home-website` and
+  `environment=prd`, per chrisbridewell-infrastructure's PRACTICES.md.
+
+## The chrisbridewell.dev domain
+
+The apex `chrisbridewell.dev` currently points at GitHub Pages (the old
+site's `CNAME` file) and is managed at the registrar. Subdomains such as
+`household-manager.` and `poster-editor.` are delegated to their own Route 53
+zones. Moving the apex to this site means either pointing the registrar's apex
+records at CloudFront (needs ALIAS/ANAME support) or moving the apex zone to
+Route 53 (then the subdomain NS delegations must be recreated there), plus an
+ACM certificate in us-east-1 and the domain added to the distribution. None of
+that is in place yet.
+
+## Checks
+
+- `npm run typecheck`
+- `npm run build`
+- `cd infrastructure && npx cdk synth --quiet`

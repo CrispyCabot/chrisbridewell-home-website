@@ -12,7 +12,14 @@ export class CertificateStack extends Stack {
 
     Tags.of(this).add('component', 'web');
 
-    this.certificate = new acm.Certificate(this, 'Certificate', {
+    // Kept, with its export, until HomeWebsite has moved to SiteCertificate; then it can go.
+    const apexOnly = new acm.Certificate(this, 'Certificate', {
+      domainName: props.domainName,
+      validation: acm.CertificateValidation.fromDns(),
+    });
+    this.exportValue(apexOnly.certificateArn);
+
+    this.certificate = new acm.Certificate(this, 'SiteCertificate', {
       domainName: props.domainName,
       subjectAlternativeNames: props.alternateDomainNames,
       validation: acm.CertificateValidation.fromDns(),

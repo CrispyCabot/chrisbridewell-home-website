@@ -12,13 +12,14 @@ stack_status() {
 
 validation_records() {
   local arn
-  arn=$(aws cloudformation describe-stack-resources --stack-name "$stack" \
-    --query "StackResources[?ResourceType=='AWS::CertificateManager::Certificate'].PhysicalResourceId | [0]" \
-    --output text 2>/dev/null || true)
-  [[ "$arn" == arn:* ]] || return 0
-  { aws acm describe-certificate --certificate-arn "$arn" --output json \
-    --query "Certificate.DomainValidationOptions[?ValidationStatus=='PENDING_VALIDATION'].ResourceRecord" 2>/dev/null || echo '[]'; } |
-    jq -r '.[]? | select(. != null) | "\(.Type) \(.Name) -> \(.Value)"' | sort -u
+  for arn in $(aws cloudformation describe-stack-resources --stack-name "$stack" \
+    --query "StackResources[?ResourceType=='AWS::CertificateManager::Certificate'].PhysicalResourceId" \
+    --output text 2>/dev/null || true); do
+    [[ "$arn" == arn:* ]] || continue
+    { aws acm describe-certificate --certificate-arn "$arn" --output json \
+      --query "Certificate.DomainValidationOptions[?ValidationStatus=='PENDING_VALIDATION'].ResourceRecord" 2>/dev/null || echo '[]'; } |
+      jq -r '.[]? | select(. != null) | "\(.Type) \(.Name) -> \(.Value)"'
+  done | sort -u
 }
 
 print_failures() {

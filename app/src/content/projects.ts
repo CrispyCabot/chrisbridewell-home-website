@@ -8,6 +8,14 @@ export const GITHUB_URL = 'https://github.com/CrispyCabot';
 
 export const liveApps: Project[] = [
   {
+    name: 'Collectible Catalog',
+    summary:
+      'Catalog anything you collect, from dolls and bobbleheads to cards and guitars. Mark what you own and what you are hunting for, add your own fields, theme each collection, share it publicly, and fill a collection from a lookup such as every Monster High doll ever released.',
+    stack: ['React', 'Hono', 'DynamoDB', 'Lambda', 'Cognito', 'CDK'],
+    liveUrl: 'https://collectible-catalog.chrisbridewell.dev',
+    sourceUrl: `${GITHUB_URL}/collectible-catalog`,
+  },
+  {
     name: 'Household Manager',
     summary:
       'A shared home base for a household: recurring tasks with reminders, shopping and checklist boards, shared notes and links, and a family calendar. Everyone in the household can see and edit it, on the web or in the Android app.',

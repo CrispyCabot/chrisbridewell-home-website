@@ -1,7 +1,7 @@
 # chrisbridewell-home-website
 
 Personal portfolio for Chris Bridewell: a short intro, the live web apps
-(Household Manager and Poster Walls Editor), earlier projects, an about page
+(Household Manager, Poster Walls Editor and Collectible Catalog), earlier projects, an about page
 and a bookmarks page. Dark theme by default, with a light toggle.
 
 ## Layout

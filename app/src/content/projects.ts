@@ -43,7 +43,7 @@ export const liveApps: Project[] = [
     name: 'AI Playground',
     summary:
       'A home for small browser experiments. Its first one, City Walk, grew into Open World Baseball Sim and moved to its own site.',
-    stack: ['React', 'Three.js', 'CloudFront', 'CDK'],
+    stack: ['React', 'CloudFront', 'CDK'],
     liveUrl: 'https://ai-playground.chrisbridewell.dev',
     sourceUrl: `${GITHUB_URL}/ai-playground`,
   },

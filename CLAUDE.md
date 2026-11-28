@@ -8,11 +8,12 @@ Follow the global rules in CrispyCabot/agent-rules (CLAUDE.md). Pushing to
 
 Mirrors household-manager and poster-walls-editor: an npm workspaces repo with
 `app/` (React + Vite + react-router) and `infrastructure/` (CDK), deployed by
-GitHub Actions through an OIDC role. There is no API; the site is static.
+GitHub Actions through an OIDC role. The site is static; the only API it
+calls is the cost report API that chrisbridewell-infrastructure owns.
 
 - Routes: `/` (intro, live apps, earlier projects), `/about`, `/links`
   (bookmarks, from `app/src/content/bookmarks.ts`), and a catch-all
-  not-found page. CloudFront rewrites 403/404 to `index.html` so client
+  not-found page, plus the unlinked `/admin` page (see below). CloudFront rewrites 403/404 to `index.html` so client
   routing works on direct loads.
 - Content: `app/src/content/projects.ts`. Adding a project means adding an
   entry there; a `liveUrl` adds an "Open app" button.
@@ -36,6 +37,29 @@ GitHub Actions through an OIDC role. There is no API; the site is static.
   opens it in a new tab. In-site navigation uses react-router's `NavLink`/`Link`.
 - Each TypeScript interface goes in its own file (`Project.ts`,
   `ProjectCardProps.ts`, `BootstrapStackProps.ts`).
+
+## Admin page
+
+`/admin` is a private overview of the live apps and their AWS costs. It is not
+linked from the masthead and sets `noindex`.
+
+- Code lives in `app/src/admin/` and is lazy-loaded from `main.tsx`, so the
+  sign-in library stays out of the public bundle.
+- Sign-in uses `@chrisbridewell/auth` (installed from the `auth-v<version>`
+  release tarball of chrisbridewell-infrastructure) against the shared Cognito
+  pool. This repo only adds its own app client (`constructs/auth.ts`), reading
+  the pool id from SSM `/core/auth/user-pool-id`.
+- Only users in the Cognito `admin` group see the page. The client check is for
+  display; the cost API enforces the group itself.
+- Costs come from the cost report API (`GET /costs`, `POST /costs/refresh`) in
+  chrisbridewell-infrastructure, which caches Cost Explorer data daily. Costs are
+  split by the `project` tag; untagged spend shows as "Untagged".
+- `app/src/admin/apps.ts` lists the apps shown on the page. Its ids must match
+  each app's `project` tag value. A new app gets an entry there.
+- Build-time config comes from `VITE_USER_POOL_ID`, `VITE_USER_POOL_CLIENT_ID`
+  and `VITE_COST_API_URL`, which the deploy workflow reads from the stack
+  outputs and SSM `/core/costs/api-url`. Locally, put them in `app/.env.local`.
+- Chart series colours are the `--series-*` tokens in `theme.css`.
 
 ## Content rules
 

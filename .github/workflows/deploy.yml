@@ -75,11 +75,18 @@ jobs:
             echo "web_bucket=$(read_output WebBucketName)"
             echo "distribution_id=$(read_output DistributionId)"
             echo "web_url=$(read_output WebUrl)"
+            echo "user_pool_id=$(read_output UserPoolId)"
+            echo "user_pool_client_id=$(read_output UserPoolClientId)"
+            echo "cost_api_url=$(aws ssm get-parameter --name /core/costs/api-url --query Parameter.Value --output text 2>/dev/null || true)"
           } >> "$GITHUB_OUTPUT"
 
       - name: Build site
         if: steps.certificate.outputs.pending != 'true'
         run: npm run build --workspace @cbh/app
+        env:
+          VITE_USER_POOL_ID: ${{ steps.outputs.outputs.user_pool_id }}
+          VITE_USER_POOL_CLIENT_ID: ${{ steps.outputs.outputs.user_pool_client_id }}
+          VITE_COST_API_URL: ${{ steps.outputs.outputs.cost_api_url }}
 
       - name: Publish
         if: steps.certificate.outputs.pending != 'true'

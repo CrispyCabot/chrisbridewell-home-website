@@ -4,12 +4,17 @@ Personal portfolio for Chris Bridewell: a short intro, the live web apps
 (Household Manager and Poster Walls Editor), earlier projects, an about page
 and a bookmarks page. Dark theme by default, with a light toggle.
 
+It also has a private `/admin` page for Chris: an AWS cost overview split by
+app (daily, monthly and yearly history, a forecast, top services and usage
+types) and links to each live app, its repo, deploys and analytics. It signs in
+through the shared Cognito pool and needs the `admin` group.
+
 ## Layout
 
 | Path              | What it is                                   |
 | ----------------- | -------------------------------------------- |
 | `app/`            | React + Vite SPA, the whole site             |
-| `infrastructure/` | AWS CDK: S3 bucket, CloudFront, deploy role  |
+| `infrastructure/` | AWS CDK: S3 bucket, CloudFront, deploy role, admin sign-in client |
 | `design/`         | VectorCraft source for the favicon           |
 
 Content lives in `app/src/content/` (`projects.ts`, `bookmarks.ts`).
@@ -28,6 +33,10 @@ npm run dev        # http://localhost:5173
 npm run typecheck
 npm run build
 ```
+
+To use `/admin` locally, create `app/.env.local` with `VITE_USER_POOL_ID`,
+`VITE_USER_POOL_CLIENT_ID` (the `HomeWebsite` stack outputs) and
+`VITE_COST_API_URL` (SSM `/core/costs/api-url`).
 
 ## Deploying
 
@@ -57,3 +66,10 @@ distribution with an ACM certificate. DNS stays at Namecheap:
    certificate is pending" ticked, so it waits for ACM to validate.
 2. To send traffic here, point the apex at the stack's
    `DistributionDomainName` output with an ALIAS record and `www` with a CNAME.
+
+## Admin page setup
+
+1. Deploy chrisbridewell-infrastructure with the cost report first, so SSM
+   `/core/costs/api-url` exists before this site builds.
+2. Add your user to the `admin` group in the shared Cognito user pool.
+3. In Billing > Cost allocation tags, check that `project` is Active.

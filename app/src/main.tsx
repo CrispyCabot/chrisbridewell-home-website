@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import './styles.css';
@@ -12,6 +12,8 @@ import { ExternalLink } from './components/ExternalLink.js';
 
 applyTheme(savedTheme());
 
+const AdminRoute = lazy(() => import('./admin/AdminRoute.js'));
+
 const root = document.getElementById('root');
 if (!root) throw new Error('#root not found');
 
@@ -23,6 +25,14 @@ createRoot(root).render(
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/links" element={<Links />} />
+        <Route
+          path="/admin"
+          element={
+            <Suspense fallback={<p className="page">Loading…</p>}>
+              <AdminRoute />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <footer className="footer">

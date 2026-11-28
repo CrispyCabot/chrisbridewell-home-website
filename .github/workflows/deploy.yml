@@ -47,11 +47,17 @@ jobs:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
+      - name: Deploy certificate
+        id: certificate
+        run: .github/scripts/deploy-certificate.sh
+
       - name: Deploy infrastructure
+        if: steps.certificate.outputs.pending != 'true'
         run: npx cdk deploy HomeWebsite --require-approval never
         working-directory: infrastructure
 
       - name: Read stack outputs
+        if: steps.certificate.outputs.pending != 'true'
         id: outputs
         run: |
           read_output() {
@@ -65,9 +71,11 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Build site
+        if: steps.certificate.outputs.pending != 'true'
         run: npm run build --workspace @cbh/app
 
       - name: Publish
+        if: steps.certificate.outputs.pending != 'true'
         run: |
           aws s3 sync app/dist "s3://${{ steps.outputs.outputs.web_bucket }}" --delete \
             --exclude index.html --cache-control "public, max-age=31536000, immutable"
@@ -78,4 +86,5 @@ jobs:
             --paths '/*'
 
       - name: Summary
+        if: steps.certificate.outputs.pending != 'true'
         run: echo "Deployed to ${{ steps.outputs.outputs.web_url }}" >> "$GITHUB_STEP_SUMMARY"

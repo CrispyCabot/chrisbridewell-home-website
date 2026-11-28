@@ -31,7 +31,8 @@ npm run build
 ## Deploying
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which deploys the
-`HomeWebsite` stack, builds the site and publishes it to CloudFront. The deploy
+`HomeWebsiteCertificate` and `HomeWebsite` stacks, builds the site and
+publishes it to CloudFront. The deploy
 job is skipped until this one-time setup is done:
 
 1. From a local admin AWS identity, deploy the bootstrap stack:
@@ -44,6 +45,14 @@ job is skipped until this one-time setup is done:
    `AWS_REGION` set to `us-east-1`.
 3. Re-run the latest Deploy workflow. Its summary shows the CloudFront URL.
 
-The site is served from the CloudFront URL only. It does not use the
-`chrisbridewell.dev` domain yet; see CLAUDE.md for what moving the domain over
-involves.
+## Domain
+
+`chrisbridewell.dev` and `www.chrisbridewell.dev` are served by the
+distribution with an ACM certificate. DNS stays at Namecheap:
+
+1. On the first deploy the certificate waits on DNS validation. The Deploy
+   run's summary lists the validation CNAME records and the run stops early.
+   Add them at Namecheap, then re-run Deploy.
+2. To send traffic here, point the apex at the distribution with an ALIAS
+   record and `www` with a CNAME, both to the stack's `DistributionDomainName`
+   output, replacing the old GitHub Pages records.

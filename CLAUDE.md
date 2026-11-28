@@ -40,7 +40,13 @@ GitHub Actions through an OIDC role. There is no API; the site is static.
 
 ## Infrastructure
 
-- `HomeWebsite`: S3 bucket (private, OAC) behind CloudFront. Deployed by CI.
+- `HomeWebsiteCertificate`: ACM certificate for the names in
+  `infrastructure/lib/site-domain.ts`, validated by DNS records added by hand
+  at Namecheap. Deployed by CI through `.github/scripts/deploy-certificate.sh`,
+  which prints the validation records and skips the rest of the job while the
+  certificate is pending, because CloudFormation would otherwise block.
+- `HomeWebsite`: S3 bucket (private, OAC) behind CloudFront, serving the site
+  domain names with that certificate. Deployed by CI.
 - `HomeWebsiteBootstrap`: the `HomeWebsiteGithubDeploy` role. Deployed by hand
   once. It references the account's existing GitHub OIDC provider (owned by
   PosterWallsBootstrap) instead of creating one, which would fail with
@@ -50,14 +56,12 @@ GitHub Actions through an OIDC role. There is no API; the site is static.
 
 ## The chrisbridewell.dev domain
 
-The apex `chrisbridewell.dev` currently points at GitHub Pages (the old
-site's `CNAME` file) and is managed at the registrar. Subdomains such as
-`household-manager.` and `poster-editor.` are delegated to their own Route 53
-zones. Moving the apex to this site means either pointing the registrar's apex
-records at CloudFront (needs ALIAS/ANAME support) or moving the apex zone to
-Route 53 (then the subdomain NS delegations must be recreated there), plus an
-ACM certificate in us-east-1 and the domain added to the distribution. None of
-that is in place yet.
+DNS for the apex is at Namecheap, not Route 53, and stays there. Subdomains
+such as `household-manager.` and `poster-editor.` are delegated from Namecheap
+to their own Route 53 zones and are untouched by this repo. The apex and `www`
+reach this site through an ALIAS (apex) and CNAME (`www`) at Namecheap pointing
+at the distribution. Until those are switched, the old GitHub Pages site keeps
+serving the domain.
 
 ## Checks
 

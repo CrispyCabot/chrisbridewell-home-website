@@ -1,4 +1,5 @@
 import bannerlordImage from '../assets/bannerlord.webp';
+import baseballImage from '../assets/highlandsBaseball.jpg';
 
 export function About() {
   return (
@@ -27,6 +28,17 @@ export function About() {
           loading="lazy"
         />
         <p>I also played baseball all the way through high school.</p>
+        <figure className="prose__figure">
+          <img
+            className="prose__image"
+            src={baseballImage}
+            alt="The Highlands High School baseball team celebrating a regional championship"
+            loading="lazy"
+          />
+          <figcaption>
+            Highlands after our fourth straight regional championship. I'm #11, toward the center.
+          </figcaption>
+        </figure>
       </section>
     </main>
   );

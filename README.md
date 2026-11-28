@@ -1,8 +1,8 @@
 # chrisbridewell-home-website
 
 Personal portfolio for Chris Bridewell: a short intro, the live web apps
-(Household Manager and Poster Walls Editor), earlier projects, and an about
-page.
+(Household Manager and Poster Walls Editor), earlier projects, an about page
+and a bookmarks page. Dark theme by default, with a light toggle.
 
 ## Layout
 
@@ -11,7 +11,7 @@ page.
 | `app/`            | React + Vite SPA, the whole site             |
 | `infrastructure/` | AWS CDK: S3 bucket, CloudFront, deploy role  |
 
-Project content lives in `app/src/content/projects.ts`.
+Content lives in `app/src/content/` (`projects.ts`, `bookmarks.ts`).
 
 ## Stack
 

@@ -5,7 +5,11 @@ import './styles.css';
 import { Masthead } from './components/Masthead.js';
 import { About } from './routes/About.js';
 import { Home } from './routes/Home.js';
+import { Links } from './routes/Links.js';
 import { NotFound } from './routes/NotFound.js';
+import { applyTheme, savedTheme } from './theme/theme.js';
+
+applyTheme(savedTheme());
 
 const root = document.getElementById('root');
 if (!root) throw new Error('#root not found');
@@ -17,6 +21,7 @@ createRoot(root).render(
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/links" element={<Links />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <footer className="footer">

@@ -10,7 +10,8 @@ Mirrors household-manager and poster-walls-editor: an npm workspaces repo with
 `app/` (React + Vite + react-router) and `infrastructure/` (CDK), deployed by
 GitHub Actions through an OIDC role. There is no API; the site is static.
 
-- Routes: `/` (intro, live apps, earlier projects), `/about`, and a catch-all
+- Routes: `/` (intro, live apps, earlier projects), `/about`, `/links`
+  (bookmarks, from `app/src/content/bookmarks.ts`), and a catch-all
   not-found page. CloudFront rewrites 403/404 to `index.html` so client
   routing works on direct loads.
 - Content: `app/src/content/projects.ts`. Adding a project means adding an
@@ -19,9 +20,12 @@ GitHub Actions through an OIDC role. There is no API; the site is static.
   names. The workflow publishes everything except `index.html` with a
   one-year immutable cache, so never put changeable images in `app/public/`.
 - Styling: every colour, font, radius and shadow is a token in
-  `app/src/theme/theme.css`, matching household-manager's palette (warm
-  off-white, green accent, Inter and Manrope). `styles.css` names no colours.
-  Keep the look plain and close to the two apps.
+  `app/src/theme/theme.css`, built on household-manager's palette (green
+  accent, Inter and Manrope). `styles.css` names no colours. Keep the look
+  plain and close to the two apps.
+- Themes: dark is the default; light keeps household-manager's warm
+  off-white. `app/src/theme/theme.ts` sets `data-theme` on `<html>` before
+  render and remembers the masthead toggle's choice in localStorage.
 - Each TypeScript interface goes in its own file (`Project.ts`,
   `ProjectCardProps.ts`, `BootstrapStackProps.ts`).
 
@@ -29,8 +33,8 @@ GitHub Actions through an OIDC role. There is no API; the site is static.
 
 - No resume, and no link to one.
 - The old site (CrispyCabot/CrispyCabot.github.io, GitHub Pages) is the source
-  of the earlier projects, their screenshots, and the about page. Its "useful
-  links" bookmarks page was not carried over.
+  of the earlier projects, their screenshots, the about page (including the
+  Highlands baseball photo) and the links page.
 
 ## Infrastructure
 

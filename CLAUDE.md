@@ -19,6 +19,12 @@ GitHub Actions through an OIDC role. There is no API; the site is static.
 - Images live in `app/src/assets/` and are imported, so Vite hashes their
   names. The workflow publishes everything except `index.html` with a
   one-year immutable cache, so never put changeable images in `app/public/`.
+- Favicon: a "CB" monogram in the accent green on the dark surface. Its
+  source is `design/favicon.vectorcraft` (VectorCraft). `index.html` links
+  `app/src/assets/favicon.svg` and `apple-touch-icon.png` (180 px), exported
+  from it, so Vite hashes them too. To change it, edit the source and re-export:
+  `vectorcraft-cli run --in design/favicon.vectorcraft --cmd document.export --params '{"path":"app/src/assets/favicon.svg","minify":true,"decimals":2}'`
+  and `vectorcraft-cli convert design/favicon.vectorcraft app/src/assets/apple-touch-icon.png --scale 2.8125`.
 - Styling: every colour, font, radius and shadow is a token in
   `app/src/theme/theme.css`, built on household-manager's palette (green
   accent, Inter and Manrope). `styles.css` names no colours. Keep the look

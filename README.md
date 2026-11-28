@@ -10,6 +10,7 @@ and a bookmarks page. Dark theme by default, with a light toggle.
 | ----------------- | -------------------------------------------- |
 | `app/`            | React + Vite SPA, the whole site             |
 | `infrastructure/` | AWS CDK: S3 bucket, CloudFront, deploy role  |
+| `design/`         | VectorCraft source for the favicon           |
 
 Content lives in `app/src/content/` (`projects.ts`, `bookmarks.ts`).
 

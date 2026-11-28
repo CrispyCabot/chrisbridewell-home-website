@@ -1,4 +1,5 @@
 import type { ProjectCardProps } from './ProjectCardProps.js';
+import { ExternalLink } from './ExternalLink.js';
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
@@ -16,13 +17,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </ul>
         <div className="card__links">
           {project.liveUrl !== undefined && (
-            <a className="btn-primary" href={project.liveUrl}>
+            <ExternalLink className="btn-primary" href={project.liveUrl}>
               Open app
-            </a>
+            </ExternalLink>
           )}
-          <a className="btn-secondary" href={project.sourceUrl}>
+          <ExternalLink className="btn-secondary" href={project.sourceUrl}>
             Source
-          </a>
+          </ExternalLink>
         </div>
       </div>
     </article>

@@ -1,4 +1,5 @@
 import { bookmarkGroups } from '../content/bookmarks.js';
+import { ExternalLink } from '../components/ExternalLink.js';
 
 export function Links() {
   return (
@@ -15,7 +16,7 @@ export function Links() {
           <ul>
             {group.bookmarks.map((b) => (
               <li key={b.url}>
-                <a href={b.url}>{b.label}</a>
+                <ExternalLink href={b.url}>{b.label}</ExternalLink>
               </li>
             ))}
           </ul>

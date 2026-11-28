@@ -8,6 +8,7 @@ import { Home } from './routes/Home.js';
 import { Links } from './routes/Links.js';
 import { NotFound } from './routes/NotFound.js';
 import { applyTheme, savedTheme } from './theme/theme.js';
+import { ExternalLink } from './components/ExternalLink.js';
 
 applyTheme(savedTheme());
 
@@ -25,7 +26,7 @@ createRoot(root).render(
         <Route path="*" element={<NotFound />} />
       </Routes>
       <footer className="footer">
-        <a href="https://github.com/CrispyCabot">github.com/CrispyCabot</a>
+        <ExternalLink href="https://github.com/CrispyCabot">github.com/CrispyCabot</ExternalLink>
       </footer>
     </BrowserRouter>
   </StrictMode>,

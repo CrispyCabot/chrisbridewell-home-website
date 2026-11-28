@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router';
 import { GITHUB_URL } from '../content/projects.js';
 import { ThemeToggle } from './ThemeToggle.js';
+import { ExternalLink } from './ExternalLink.js';
 
 export function Masthead() {
   return (
@@ -15,7 +16,7 @@ export function Masthead() {
         </NavLink>
         <NavLink to="/about">About</NavLink>
         <NavLink to="/links">Links</NavLink>
-        <a href={GITHUB_URL}>GitHub</a>
+        <ExternalLink href={GITHUB_URL}>GitHub</ExternalLink>
       </nav>
       <ThemeToggle />
     </header>

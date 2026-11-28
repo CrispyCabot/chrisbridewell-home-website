@@ -1,5 +1,6 @@
 import { ProjectCard } from '../components/ProjectCard.js';
 import { earlierProjects, GITHUB_URL, liveApps } from '../content/projects.js';
+import { ExternalLink } from '../components/ExternalLink.js';
 
 export function Home() {
   return (
@@ -26,7 +27,7 @@ export function Home() {
       <section>
         <div className="pagehead">
           <h2>Earlier projects</h2>
-          <a href={GITHUB_URL}>More on GitHub</a>
+          <ExternalLink href={GITHUB_URL}>More on GitHub</ExternalLink>
         </div>
         <div className="cardgrid">
           {earlierProjects.map((p) => (

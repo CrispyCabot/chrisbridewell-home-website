@@ -26,6 +26,8 @@ GitHub Actions through an OIDC role. There is no API; the site is static.
 - Themes: dark is the default; light keeps household-manager's warm
   off-white. `app/src/theme/theme.ts` sets `data-theme` on `<html>` before
   render and remembers the masthead toggle's choice in localStorage.
+- Every link off the site goes through `components/ExternalLink.tsx`, which
+  opens it in a new tab. In-site navigation uses react-router's `NavLink`/`Link`.
 - Each TypeScript interface goes in its own file (`Project.ts`,
   `ProjectCardProps.ts`, `BootstrapStackProps.ts`).
 

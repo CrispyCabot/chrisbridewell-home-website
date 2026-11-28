@@ -10,15 +10,14 @@ stack_status() {
 }
 
 validation_records() {
-  { aws cloudformation describe-stack-events --stack-name "$stack" --query StackEvents --output json 2>/dev/null || echo '[]'; } |
-    jq -r '
-      (map(select(.ResourceType == "AWS::CloudFormation::Stack"
-        and (.ResourceStatus | test("_IN_PROGRESS$"))
-        and (.ResourceStatus | test("CLEANUP") | not))) | .[0].Timestamp) as $start
-      | map(select(.Timestamp >= $start
-        and .ResourceType == "AWS::CertificateManager::Certificate"
-        and ((.ResourceStatusReason // "") | contains("DNS Record"))))
-      | .[].ResourceStatusReason' | sort -u
+  local arn
+  arn=$(aws cloudformation describe-stack-resources --stack-name "$stack" \
+    --query "StackResources[?ResourceType=='AWS::CertificateManager::Certificate'].PhysicalResourceId | [0]" \
+    --output text 2>/dev/null || true)
+  [[ "$arn" == arn:* ]] || return 0
+  aws acm describe-certificate --certificate-arn "$arn" --output json \
+    --query "Certificate.DomainValidationOptions[?ValidationStatus=='PENDING_VALIDATION'].ResourceRecord" 2>/dev/null |
+    jq -r '.[]? | select(. != null) | "\(.Type) \(.Name) -> \(.Value)"' | sort -u
 }
 
 finish() {

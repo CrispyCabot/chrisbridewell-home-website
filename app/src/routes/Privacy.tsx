@@ -1,0 +1,273 @@
+import { ExternalLink } from '../components/ExternalLink.js';
+import { deleteAccountPages } from '../content/deleteAccountPages.js';
+
+const supportEmail = 'support@chrisbridewell.dev';
+
+function SupportEmail() {
+  return <a href={`mailto:${supportEmail}`}>{supportEmail}</a>;
+}
+
+export function Privacy() {
+  return (
+    <main className="page page--narrow">
+      <h1>Privacy Policy</h1>
+
+      <section className="prose">
+        <p className="prose__meta">Effective date: December 3, 2026</p>
+        <p>
+          This policy covers the apps published by Chris Bridewell at chrisbridewell.dev, on their
+          websites and in their Android apps: Household Manager, Collectible Catalog, Open World Baseball
+          Sim and Poster Walls Editor. It explains what each app collects, why, who processes it, and how
+          to delete it.
+        </p>
+        <p>
+          The short version: each app stores what you put into it so it can show it back to you and anyone
+          you choose to share it with. There are no ads. Your data is not sold, and it is not used to train
+          AI models.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>One account for every app</h2>
+        <p>
+          All the apps share one sign-in service. An account you create in one app works in the others.
+          The account itself holds your email address, a hashed password managed by Amazon Cognito, and
+          whether your email is verified. Signing in keeps a session token on your device so you stay
+          signed in.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>What each app collects</h2>
+
+        <h3>Household Manager</h3>
+        <ul>
+          <li>
+            The households you belong to, and everything members add to them: tasks and due dates,
+            checklists, notes, links and board settings.
+          </li>
+          <li>Email addresses you invite to a household, kept until the invite is accepted or revoked.</li>
+          <li>
+            Reminder settings. Reminders are delivered by email and, in the Android app, by push
+            notification. A push notification includes the task's title.
+          </li>
+          <li>A push notification token for each device where you allow notifications.</li>
+          <li>
+            If you pair a wall display, a record of that device with a hashed credential and a shortened
+            description of its browser.
+          </li>
+          <li>
+            If you connect Google Calendar: an encrypted authorization token for the connected Google
+            account, the email address of that account, and the calendars you choose. Calendar events are
+            read live from Google to show them in the app and are not stored separately. If you turn on
+            task syncing, the app creates and updates calendar events that mirror your tasks. Household
+            Manager's use of information received from Google APIs follows the{' '}
+            <ExternalLink href="https://developers.google.com/terms/api-services-user-data-policy">
+              Google API Services User Data Policy
+            </ExternalLink>
+            , including its Limited Use requirements.
+          </li>
+          <li>
+            Usage statistics through Google Analytics for Firebase: which screens are opened and when a few
+            kinds of action happen (a board opened or created, a task created or completed, a checklist
+            item added or checked). These events never include names, email addresses or anything typed
+            into a board. Advertising features are turned off. You can turn usage statistics off at any
+            time in Settings, Usage stats.
+          </li>
+        </ul>
+
+        <h3>Collectible Catalog</h3>
+        <ul>
+          <li>
+            Your collections and their items: names, statuses, quantities, values, value history, notes,
+            custom fields and photos.
+          </li>
+          <li>
+            Photos you upload. Each upload is resized and re-encoded, and the original file is deleted. A
+            photo is deleted once no item uses it.
+          </li>
+          <li>Account settings: display name, currency and theme.</li>
+          <li>
+            Collections are private unless you make one public. A public collection, its items, photos and
+            value history (unless you hide values) and your display name can be seen by anyone, without
+            signing in.
+          </li>
+          <li>
+            Optional catalog lookups fill items from a public reference catalog. Lookup data comes from that
+            catalog, not from you.
+          </li>
+          <li>Collectible Catalog does not use analytics.</li>
+        </ul>
+
+        <h3>Open World Baseball Sim</h3>
+        <ul>
+          <li>
+            The game is playable without an account. If you sign in, the app stores your saved game
+            profiles: game progress, settings and statistics.
+          </li>
+          <li>
+            The device remembers the last profile you played. Nothing else is stored on the device beyond
+            normal game data.
+          </li>
+          <li>Open World Baseball Sim does not use analytics.</li>
+        </ul>
+
+        <h3>Poster Walls Editor</h3>
+        <ul>
+          <li>Your projects, walls, posters and their positions, sizes and colors.</li>
+          <li>
+            Images you upload. Each upload is resized and re-encoded, and the original file is deleted. An
+            image is deleted once no poster uses it and when its project is deleted.
+          </li>
+          <li>
+            Projects are private unless you make one public. A public project, its walls and its images can
+            be seen by anyone, without signing in. An image in a private project can be opened by anyone who
+            has its exact web address.
+          </li>
+          <li>
+            Usage statistics through Google Analytics for Firebase on the website, with advertising features
+            turned off. Analytics sets cookies on the website. You can turn usage statistics off on the
+            app's home page.
+          </li>
+        </ul>
+
+        <h3>Every app</h3>
+        <ul>
+          <li>
+            Requests to the apps' servers are logged, including the time, the address requested and
+            technical details such as an IP address, so problems can be found and abuse can be stopped. Logs
+            are kept for about a month.
+          </li>
+          <li>
+            The apps do not collect your location, contacts, phone number, payment details or files beyond
+            the photos and images you choose to upload.
+          </li>
+        </ul>
+      </section>
+
+      <section className="prose">
+        <h2>Connecting an AI assistant</h2>
+        <p>
+          Several apps can be connected to an AI assistant such as Claude. When you connect one, you sign in
+          with your account and the assistant reads and changes your data in that app on your behalf, only
+          when you ask it to. What the assistant does with that data is governed by the assistant
+          provider's own privacy policy.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>Who processes your data</h2>
+        <ul>
+          <li>
+            <strong>Amazon Web Services</strong> hosts the apps and stores all app data, uploaded images and
+            accounts, in the United States. It also sends account and reminder email.
+          </li>
+          <li>
+            <strong>Google Firebase</strong> delivers Household Manager's push notifications and provides
+            Google Analytics for Household Manager and Poster Walls Editor.
+          </li>
+          <li>
+            <strong>Google Calendar</strong>, only for Household Manager households that connect it.
+          </li>
+        </ul>
+        <p>
+          These services process data on the developer's behalf. No data is sold, rented or shared with
+          anyone for their own purposes, and there is no advertising.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>How long data is kept</h2>
+        <ul>
+          <li>Account and app data are kept until you delete them or delete your account.</li>
+          <li>
+            Uploaded images are deleted when nothing uses them. Deleted images can remain in storage for up
+            to 7 days.
+          </li>
+          <li>Database backups keep deleted data for up to 35 days before it is gone for good.</li>
+          <li>Server logs are kept for about a month.</li>
+        </ul>
+      </section>
+
+      <section className="prose" id="delete-your-account">
+        <h2>Delete your account</h2>
+        <p>
+          You can delete individual items, collections, projects, boards and households in each app at any
+          time.
+        </p>
+        <p>
+          To delete your whole account and all of its data in every app, sign in on any app's delete account
+          page and confirm. The same option is at the bottom of each app's account or profile page. Your
+          data is removed from every app, then the account itself is deleted. Copies in backups are gone
+          within 35 days.
+        </p>
+        <ul>
+          {deleteAccountPages.map((page) => (
+            <li key={page.url}>
+              {page.app}: <ExternalLink href={page.url}>{page.url.replace('https://', '')}</ExternalLink>
+            </li>
+          ))}
+        </ul>
+        <p>
+          If you can't sign in, email <SupportEmail /> from the address you sign in with, with the subject
+          "Delete my account". The account and all of its data are deleted within 30 days, and you get a
+          reply when it is done. If you connected Google Calendar, you can also remove the app's access in
+          your Google Account's security settings.
+        </p>
+        <p>To delete only some of your data without deleting the account, email the same address and say what to delete.</p>
+      </section>
+
+      <section className="prose">
+        <h2>Your choices and rights</h2>
+        <ul>
+          <li>Turn off usage statistics in Household Manager's Settings or on Poster Walls Editor's home page.</li>
+          <li>Keep collections and projects private, or make public ones private again.</li>
+          <li>
+            Export: Collectible Catalog exports each collection as a CSV file, and Poster Walls Editor
+            exports a dimensions PDF. For a copy of anything else, email <SupportEmail />.
+          </li>
+          <li>
+            Depending on where you live, you may have the right to access, correct, delete or export your
+            personal data, or to object to how it is used. Email <SupportEmail /> and the request will be
+            answered within 30 days.
+          </li>
+        </ul>
+      </section>
+
+      <section className="prose">
+        <h2>Security</h2>
+        <p>
+          All traffic to the apps is encrypted with HTTPS. Data is encrypted at rest by AWS. Passwords are
+          handled by Amazon Cognito and are never seen by the apps. Only the apps' own servers can read your
+          data.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>Children</h2>
+        <p>
+          The apps are not directed to children under 13, and accounts may not be created by anyone under
+          13. If you believe a child under 13 has created an account, email <SupportEmail /> and it will be
+          deleted.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>Changes to this policy</h2>
+        <p>
+          When this policy changes, the effective date above changes. Significant changes are announced in
+          the apps before they take effect.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>Contact</h2>
+        <p>
+          Chris Bridewell
+          <br />
+          <SupportEmail />
+        </p>
+      </section>
+    </main>
+  );
+}

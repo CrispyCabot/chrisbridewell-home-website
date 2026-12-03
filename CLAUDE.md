@@ -12,7 +12,8 @@ GitHub Actions through an OIDC role. The site is static; the only API it
 calls is the cost report API that chrisbridewell-infrastructure owns.
 
 - Routes: `/` (intro, live apps, earlier projects), `/about`, `/links`
-  (bookmarks, from `app/src/content/bookmarks.ts`), and a catch-all
+  (bookmarks, from `app/src/content/bookmarks.ts`), `/privacy` (see below),
+  and a catch-all
   not-found page, plus the unlinked `/admin` page (see below). CloudFront rewrites 403/404 to `index.html` so client
   routing works on direct loads.
 - Content: `app/src/content/projects.ts`. Adding a project means adding an
@@ -60,6 +61,21 @@ linked from the masthead and sets `noindex`.
   and `VITE_COST_API_URL`, which the deploy workflow reads from the stack
   outputs and SSM `/core/costs/api-url`. Locally, put them in `app/.env.local`.
 - Chart series colours are the `--series-*` tokens in `theme.css`.
+
+## Privacy policy
+
+`/privacy` (`app/src/routes/Privacy.tsx`) is the one privacy policy for every
+app on chrisbridewell.dev, linked from the footer and used as each Google Play
+listing's privacy policy URL. Its source draft and the checklist for changing
+it live in CrispyCabot/chrisbridewell-app-monetization
+(`docs/play-store/privacy-policy.md`).
+
+- When an app's data handling changes, or a new app launches, update its
+  section and the effective date.
+- Keep the `delete-your-account` section id stable; the Play listings use
+  `/privacy#delete-your-account` as the data deletion URL.
+- Each app's signed-out deletion page is listed in
+  `app/src/content/deleteAccountPages.ts`; a new app gets an entry there.
 
 ## Content rules
 

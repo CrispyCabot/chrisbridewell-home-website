@@ -1,12 +1,13 @@
 import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Link, Route, Routes } from 'react-router';
 import './styles.css';
 import { Masthead } from './components/Masthead.js';
 import { About } from './routes/About.js';
 import { Home } from './routes/Home.js';
 import { Links } from './routes/Links.js';
 import { NotFound } from './routes/NotFound.js';
+import { Privacy } from './routes/Privacy.js';
 import { applyTheme, savedTheme } from './theme/theme.js';
 import { ExternalLink } from './components/ExternalLink.js';
 
@@ -25,6 +26,7 @@ createRoot(root).render(
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/links" element={<Links />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route
           path="/admin"
           element={
@@ -37,6 +39,7 @@ createRoot(root).render(
       </Routes>
       <footer className="footer">
         <ExternalLink href="https://github.com/CrispyCabot">github.com/CrispyCabot</ExternalLink>
+        <Link to="/privacy">Privacy</Link>
       </footer>
     </BrowserRouter>
   </StrictMode>,

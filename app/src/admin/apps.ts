@@ -35,6 +35,12 @@ export const adminApps: AdminApp[] = [
     name: 'Core infrastructure',
     sourceUrl: `${GITHUB_URL}/chrisbridewell-infrastructure`,
   },
+  {
+    project: 'photo-swiper',
+    name: 'Photo Swiper',
+    liveUrl: 'https://photo-swiper.chrisbridewell.dev',
+    sourceUrl: `${GITHUB_URL}/photo-swiper`,
+  },
 ];
 
 export const UNTAGGED = '';

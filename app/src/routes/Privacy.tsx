@@ -13,11 +13,11 @@ export function Privacy() {
       <h1>Privacy Policy</h1>
 
       <section className="prose">
-        <p className="prose__meta">Effective date: December 3, 2026</p>
+        <p className="prose__meta">Effective date: December 4, 2026</p>
         <p>
           This policy covers the apps published by Chris Bridewell at chrisbridewell.dev, on their
           websites and in their Android apps: Household Manager, Collectible Catalog, Open World Baseball
-          Sim and Poster Walls Editor. It explains what each app collects, why, who processes it, and how
+          Sim, Poster Walls Editor and Photo Swiper. It explains what each app collects, why, who processes it, and how
           to delete it.
         </p>
         <p>
@@ -131,6 +131,37 @@ export function Privacy() {
           </li>
         </ul>
 
+        <h3>Photo Swiper</h3>
+        <ul>
+          <li>
+            Your settings (batch size and reminder schedule), where your next batch starts, and totals of
+            batches finished and items kept and deleted.
+          </li>
+          <li>
+            If you connect Google Photos, a Google access grant for the read-only Google Photos Picker
+            permission. With it the app sees only the photos and videos you pick in Google's picker, never
+            the rest of your library, and it cannot delete anything. Disconnecting in Settings or deleting
+            your account revokes it.
+          </li>
+          <li>
+            Picked photos and videos are downloaded from Google to your device and kept there only until the
+            batch is finished. They are not stored on the app's servers. If your device cannot load a photo
+            from Google directly, the app's server fetches it for you and passes it on without keeping it.
+          </li>
+          <li>
+            Your keep and delete choices stay on your device. The app gives you a list, and you delete the
+            photos yourself in Google Photos.
+          </li>
+          <li>
+            Reminders in the Android app are notifications scheduled on your device. Photo Swiper does not
+            use analytics.
+          </li>
+          <li>
+            Photo Swiper's use of information received from Google APIs adheres to the Google API Services
+            User Data Policy, including the Limited Use requirements.
+          </li>
+        </ul>
+
         <h3>Every app</h3>
         <ul>
           <li>
@@ -140,7 +171,7 @@ export function Privacy() {
           </li>
           <li>
             The apps do not collect your location, contacts, phone number, payment details or files beyond
-            the photos and images you choose to upload.
+            the photos and images you choose to upload or pick.
           </li>
         </ul>
       </section>
@@ -168,6 +199,9 @@ export function Privacy() {
           </li>
           <li>
             <strong>Google Calendar</strong>, only for Household Manager households that connect it.
+          </li>
+          <li>
+            <strong>Google Photos</strong>, only for Photo Swiper users who connect it.
           </li>
         </ul>
         <p>
@@ -211,8 +245,8 @@ export function Privacy() {
         <p>
           If you can't sign in, email <SupportEmail /> from the address you sign in with, with the subject
           "Delete my account". The account and all of its data are deleted within 30 days, and you get a
-          reply when it is done. If you connected Google Calendar, you can also remove the app's access in
-          your Google Account's security settings.
+          reply when it is done. If you connected Google Calendar or Google Photos, you can also remove the
+          app's access in your Google Account's security settings.
         </p>
         <p>To delete only some of your data without deleting the account, email the same address and say what to delete.</p>
       </section>

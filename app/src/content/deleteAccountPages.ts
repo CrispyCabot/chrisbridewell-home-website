@@ -5,4 +5,5 @@ export const deleteAccountPages: DeleteAccountPage[] = [
   { app: 'Collectible Catalog', url: 'https://collectible-catalog.chrisbridewell.dev/delete-account' },
   { app: 'Open World Baseball Sim', url: 'https://open-world-baseball-sim.chrisbridewell.dev/delete-account' },
   { app: 'Poster Walls Editor', url: 'https://poster-editor.chrisbridewell.dev/delete-account' },
+  { app: 'Photo Swiper', url: 'https://photo-swiper.chrisbridewell.dev/delete-account' },
 ];

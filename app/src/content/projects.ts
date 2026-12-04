@@ -40,6 +40,14 @@ export const liveApps: Project[] = [
     sourceUrl: `${GITHUB_URL}/open-world-baseball-sim`,
   },
   {
+    name: 'Photo Swiper',
+    summary:
+      'Sort a Google Photos library like a dating app: swipe through batches from oldest to newest to keep or delete, comparing near-identical shots side by side. Batches download for offline use, pick up where you left off, and end with a list of what to delete.',
+    stack: ['React', 'Hono', 'DynamoDB', 'Lambda', 'Cognito', 'CDK'],
+    liveUrl: 'https://photo-swiper.chrisbridewell.dev',
+    sourceUrl: `${GITHUB_URL}/photo-swiper`,
+  },
+  {
     name: 'AI Playground',
     summary:
       'A home for small browser experiments. Its first one, City Walk, grew into Open World Baseball Sim and moved to its own site.',

@@ -5,12 +5,12 @@ const TESTER_GROUP_URL = 'https://groups.google.com/g/chris-bridewell-app-tester
 
 export const householdManagerTesting: AndroidTesting = {
   testerGroupUrl: TESTER_GROUP_URL,
-  optInUrl: '',
+  optInUrl: 'https://play.google.com/apps/testing/dev.chrisbridewell.householdmanager',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.chrisbridewell.householdmanager',
 };
 
 export const collectibleCatalogTesting: AndroidTesting = {
   testerGroupUrl: TESTER_GROUP_URL,
-  optInUrl: '',
+  optInUrl: 'https://play.google.com/apps/testing/dev.chrisbridewell.collectiblecatalog',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.chrisbridewell.collectiblecatalog',
 };

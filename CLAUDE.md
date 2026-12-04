@@ -19,8 +19,9 @@ calls is the cost report API that chrisbridewell-infrastructure owns.
 - Content: `app/src/content/projects.ts`. Adding a project means adding an
   entry there; a `liveUrl` adds an "Open app" button.
 - Android pre-release: Household Manager and Collectible Catalog cards show an
-  "Android pre-release" box with links to the shared testers Google Group and
-  each app's Google Play closed testing opt-in page. The URLs live in
+  "Android pre-release" box with three steps: join the shared testers Google
+  Group, opt in on the app's Google Play closed testing page, and install from
+  its Play listing. The URLs live in
   `app/src/content/androidTestingLinks.ts`; an empty string hides that link,
   and the box is hidden while both are empty. Another app gets it by adding an
   entry there and setting `androidTesting` on its project.

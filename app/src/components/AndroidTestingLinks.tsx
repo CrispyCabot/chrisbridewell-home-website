@@ -4,7 +4,8 @@ import { ExternalLink } from './ExternalLink.js';
 export function AndroidTestingLinks({ testing }: AndroidTestingLinksProps) {
   const steps = [
     { label: 'Join the testers group', href: testing.testerGroupUrl },
-    { label: 'Opt in and install from Google Play', href: testing.optInUrl },
+    { label: 'Opt in to testing', href: testing.optInUrl },
+    { label: 'Install from Google Play', href: testing.playStoreUrl },
   ].filter((step) => step.href !== '');
 
   if (steps.length === 0) {

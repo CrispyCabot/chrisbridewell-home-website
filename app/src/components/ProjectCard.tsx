@@ -1,4 +1,5 @@
 import type { ProjectCardProps } from './ProjectCardProps.js';
+import { AndroidTestingLinks } from './AndroidTestingLinks.js';
 import { ExternalLink } from './ExternalLink.js';
 
 export function ProjectCard({ project }: ProjectCardProps) {
@@ -15,6 +16,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <li key={tech}>{tech}</li>
           ))}
         </ul>
+        {project.androidTesting !== undefined && <AndroidTestingLinks testing={project.androidTesting} />}
         <div className="card__links">
           {project.liveUrl !== undefined && (
             <ExternalLink className="btn-primary" href={project.liveUrl}>

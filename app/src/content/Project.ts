@@ -1,3 +1,5 @@
+import type { AndroidTesting } from './AndroidTesting.js';
+
 export interface Project {
   name: string;
   summary: string;
@@ -6,4 +8,5 @@ export interface Project {
   liveUrl?: string;
   image?: string;
   imageAlt?: string;
+  androidTesting?: AndroidTesting;
 }

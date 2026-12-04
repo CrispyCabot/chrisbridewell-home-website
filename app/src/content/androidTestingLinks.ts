@@ -14,3 +14,9 @@ export const collectibleCatalogTesting: AndroidTesting = {
   optInUrl: 'https://play.google.com/apps/testing/dev.chrisbridewell.collectiblecatalog',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.chrisbridewell.collectiblecatalog',
 };
+
+export const photoSwiperTesting: AndroidTesting = {
+  testerGroupUrl: TESTER_GROUP_URL,
+  optInUrl: 'https://play.google.com/apps/testing/dev.chrisbridewell.photoswiper',
+  playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.chrisbridewell.photoswiper',
+};

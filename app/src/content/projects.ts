@@ -2,6 +2,7 @@ import snakeImage from '../assets/snake.png';
 import tanksImage from '../assets/tanks.png';
 import tetrisImage from '../assets/tetris.png';
 import zombieImage from '../assets/zombieGame.png';
+import { collectibleCatalogTesting, householdManagerTesting } from './androidTestingLinks.js';
 import type { Project } from './Project.js';
 
 export const GITHUB_URL = 'https://github.com/CrispyCabot';
@@ -14,6 +15,7 @@ export const liveApps: Project[] = [
     stack: ['React', 'Hono', 'DynamoDB', 'Lambda', 'Cognito', 'CDK'],
     liveUrl: 'https://collectible-catalog.chrisbridewell.dev',
     sourceUrl: `${GITHUB_URL}/collectible-catalog`,
+    androidTesting: collectibleCatalogTesting,
   },
   {
     name: 'Household Manager',
@@ -22,6 +24,7 @@ export const liveApps: Project[] = [
     stack: ['React', 'Hono', 'DynamoDB', 'Lambda', 'Cognito', 'CDK'],
     liveUrl: 'https://household-manager.chrisbridewell.dev',
     sourceUrl: `${GITHUB_URL}/household-manager`,
+    androidTesting: householdManagerTesting,
   },
   {
     name: 'Poster Walls Editor',

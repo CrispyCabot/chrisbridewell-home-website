@@ -18,6 +18,12 @@ calls is the cost report API that chrisbridewell-infrastructure owns.
   routing works on direct loads.
 - Content: `app/src/content/projects.ts`. Adding a project means adding an
   entry there; a `liveUrl` adds an "Open app" button.
+- Android pre-release: Household Manager and Collectible Catalog cards show an
+  "Android pre-release" box with links to the shared testers Google Group and
+  each app's Google Play closed testing opt-in page. The URLs live in
+  `app/src/content/androidTestingLinks.ts`; an empty string hides that link,
+  and the box is hidden while both are empty. Another app gets it by adding an
+  entry there and setting `androidTesting` on its project.
 - Images live in `app/src/assets/` and are imported, so Vite hashes their
   names. The workflow publishes everything except `index.html` with a
   one-year immutable cache, so never put changeable images in `app/public/`.

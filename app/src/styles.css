@@ -222,6 +222,33 @@ h3 {
   color: var(--text-soft);
 }
 
+.android-testing {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+}
+
+.android-testing h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.android-testing p {
+  font-size: 0.85rem;
+}
+
+.android-testing ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 /* --- buttons ---------------------------------------------------------- */
 
 .btn-primary,

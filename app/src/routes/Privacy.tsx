@@ -1,11 +1,7 @@
 import { ExternalLink } from '../components/ExternalLink.js';
+import { PostalAddress } from '../components/PostalAddress.js';
+import { SupportEmail } from '../components/SupportEmail.js';
 import { deleteAccountPages } from '../content/deleteAccountPages.js';
-
-const supportEmail = 'support@chrisbridewell.dev';
-
-function SupportEmail() {
-  return <a href={`mailto:${supportEmail}`}>{supportEmail}</a>;
-}
 
 export function Privacy() {
   return (
@@ -13,12 +9,16 @@ export function Privacy() {
       <h1>Privacy Policy</h1>
 
       <section className="prose">
-        <p className="prose__meta">Effective date: December 4, 2026</p>
+        <p className="prose__meta">Effective date: December 10, 2026</p>
         <p>
-          This policy covers the apps published by Chris Bridewell at chrisbridewell.dev, on their
+          This policy covers the apps published by Christopher Bridewell at chrisbridewell.dev, on their
           websites and in their Android apps: Household Manager, Collectible Catalog, Open World Baseball
           Sim, Poster Walls Editor and Photo Swiper. It explains what each app collects, why, who processes it, and how
           to delete it.
+        </p>
+        <p>
+          These apps are run by Christopher Bridewell, a sole proprietor in Kentucky, United States, who decides
+          how your personal data is used (the "controller"). Contact details are at the end of this policy.
         </p>
         <p>
           The short version: each app stores what you put into it so it can show it back to you and anyone
@@ -129,6 +129,11 @@ export function Privacy() {
             turned off. Analytics sets cookies on the website. You can turn usage statistics off on the
             app's home page.
           </li>
+          <li>
+            If you buy Pro: your plan, its status and renewal date, and the customer and subscription IDs that
+            Paddle assigns, so the app knows to give you Pro. Card and bank details go to Paddle only and are
+            never seen or stored by the app.
+          </li>
         </ul>
 
         <h3>Photo Swiper</h3>
@@ -170,8 +175,9 @@ export function Privacy() {
             are kept for about a month.
           </li>
           <li>
-            The apps do not collect your location, contacts, phone number, payment details or files beyond
-            the photos and images you choose to upload or pick.
+            The apps do not collect your location, contacts or phone number, or files beyond the photos and
+            images you choose to upload or pick. Card and bank details for paid plans are collected by Paddle,
+            never by the apps.
           </li>
         </ul>
       </section>
@@ -183,6 +189,22 @@ export function Privacy() {
           with your account and the assistant reads and changes your data in that app on your behalf, only
           when you ask it to. What the assistant does with that data is governed by the assistant
           provider's own privacy policy.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>Paid plans</h2>
+        <p>
+          Paid plans are sold by Paddle.com, which acts as the Merchant of Record: it is the seller of record
+          for your order, takes payment, charges and pays sales tax and VAT, sends receipts and handles refunds.
+          When you buy a plan, you give Paddle your name, email address, country and postal code, and your
+          payment details, and Paddle handles them under its own{' '}
+          <ExternalLink href="https://www.paddle.com/legal/privacy">privacy notice</ExternalLink>.
+        </p>
+        <p>
+          Paddle tells the app which account bought which plan, the plan's status and renewal date, and its own
+          customer and subscription IDs. The app uses these only to give you the plan you paid for and to answer
+          billing questions.
         </p>
       </section>
 
@@ -203,10 +225,16 @@ export function Privacy() {
           <li>
             <strong>Google Photos</strong>, only for Photo Swiper users who connect it.
           </li>
+          <li>
+            <strong>Paddle.com</strong> sells paid plans as the Merchant of Record and processes payments,
+            taxes, receipts and refunds. Paddle receives the details you enter at checkout and the email address
+            of your account.
+          </li>
         </ul>
         <p>
-          These services process data on the developer's behalf. No data is sold, rented or shared with
-          anyone for their own purposes, and there is no advertising.
+          These services process data on the developer's behalf, except Paddle, which also uses checkout and
+          payment data for its own legal duties as the seller of record (tax, fraud prevention and accounting).
+          No data is sold, rented or shared with anyone for their own purposes, and there is no advertising.
         </p>
       </section>
 
@@ -220,6 +248,11 @@ export function Privacy() {
           </li>
           <li>Database backups keep deleted data for up to 35 days before it is gone for good.</li>
           <li>Server logs are kept for about a month.</li>
+          <li>
+            Records of paid plans (plan, dates, amounts and Paddle's IDs) are kept for as long as tax and
+            accounting law requires, usually up to 7 years, even after the account is deleted. Paddle keeps its
+            own records under its privacy notice.
+          </li>
         </ul>
       </section>
 
@@ -234,6 +267,10 @@ export function Privacy() {
           page and confirm. The same option is at the bottom of each app's account or profile page. Your
           data is removed from every app, then the account itself is deleted. Copies in backups are gone
           within 35 days.
+        </p>
+        <p>
+          Deleting your account cancels any paid plan's next renewal. Billing records that the law requires to
+          be kept are kept as described under "How long data is kept".
         </p>
         <ul>
           {deleteAccountPages.map((page) => (
@@ -297,9 +334,9 @@ export function Privacy() {
       <section className="prose">
         <h2>Contact</h2>
         <p>
-          Chris Bridewell
+          <PostalAddress />
           <br />
-          <SupportEmail />
+          <SupportEmail /> (privacy questions and requests too)
         </p>
       </section>
     </main>

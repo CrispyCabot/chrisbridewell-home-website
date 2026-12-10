@@ -12,8 +12,8 @@ GitHub Actions through an OIDC role. The site is static; the only API it
 calls is the cost report API that chrisbridewell-infrastructure owns.
 
 - Routes: `/` (intro, live apps, earlier projects), `/about`, `/links`
-  (bookmarks, from `app/src/content/bookmarks.ts`), `/privacy` (see below),
-  and a catch-all
+  (bookmarks, from `app/src/content/bookmarks.ts`), `/privacy`, `/terms`,
+  `/refunds` and `/copyright` (see "Legal pages" below), and a catch-all
   not-found page, plus the unlinked `/admin` page (see below). CloudFront rewrites 403/404 to `index.html` so client
   routing works on direct loads.
 - Content: `app/src/content/projects.ts`. Adding a project means adding an
@@ -68,6 +68,22 @@ linked from the masthead and sets `noindex`.
   and `VITE_COST_API_URL`, which the deploy workflow reads from the stack
   outputs and SSM `/core/costs/api-url`. Locally, put them in `app/.env.local`.
 - Chart series colours are the `--series-*` tokens in `theme.css`.
+
+## Legal pages
+
+`/terms` (`Terms.tsx`), `/refunds` (`Refunds.tsx`), `/copyright`
+(`Copyright.tsx`) and `/privacy` (`Privacy.tsx`) in `app/src/routes/` are
+shared by every app on chrisbridewell.dev and linked from the site footer and
+from each app. The published pages are the source of truth; their first drafts
+are in CrispyCabot/chrisbridewell-app-monetization `docs/site-pages/`.
+
+- Change the effective date on a page whenever its text changes.
+- The seller's postal address (`components/PostalAddress.tsx`) and support
+  email (`components/SupportEmail.tsx`) are shared by the terms, the copyright
+  page and the privacy policy. The copyright page's designated agent must match
+  the US Copyright Office DMCA registration exactly.
+- When another app starts charging, add its plan to the terms' "Paid plans"
+  section and its billing data to the privacy policy.
 
 ## Privacy policy
 

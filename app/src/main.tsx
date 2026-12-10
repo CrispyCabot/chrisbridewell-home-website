@@ -4,10 +4,13 @@ import { BrowserRouter, Link, Route, Routes } from 'react-router';
 import './styles.css';
 import { Masthead } from './components/Masthead.js';
 import { About } from './routes/About.js';
+import { Copyright } from './routes/Copyright.js';
 import { Home } from './routes/Home.js';
 import { Links } from './routes/Links.js';
 import { NotFound } from './routes/NotFound.js';
 import { Privacy } from './routes/Privacy.js';
+import { Refunds } from './routes/Refunds.js';
+import { Terms } from './routes/Terms.js';
 import { applyTheme, savedTheme } from './theme/theme.js';
 import { ExternalLink } from './components/ExternalLink.js';
 
@@ -27,6 +30,9 @@ createRoot(root).render(
         <Route path="/about" element={<About />} />
         <Route path="/links" element={<Links />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/refunds" element={<Refunds />} />
+        <Route path="/copyright" element={<Copyright />} />
         <Route
           path="/admin"
           element={
@@ -39,7 +45,10 @@ createRoot(root).render(
       </Routes>
       <footer className="footer">
         <ExternalLink href="https://github.com/CrispyCabot">github.com/CrispyCabot</ExternalLink>
+        <Link to="/terms">Terms</Link>
+        <Link to="/refunds">Refunds</Link>
         <Link to="/privacy">Privacy</Link>
+        <Link to="/copyright">Copyright</Link>
       </footer>
     </BrowserRouter>
   </StrictMode>,

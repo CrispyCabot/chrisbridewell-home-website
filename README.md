@@ -2,7 +2,9 @@
 
 Personal portfolio for Chris Bridewell: a short intro, the live web apps
 (Household Manager, Poster Walls Editor and Collectible Catalog), earlier projects, an about page
-and a bookmarks page. Dark theme by default, with a light toggle.
+and a bookmarks page. Dark theme by default, with a light toggle. It also
+hosts the legal pages every app shares: `/terms`, `/refunds`, `/privacy` and
+`/copyright`.
 
 It also has a private `/admin` page for Chris: an AWS cost overview split by
 app (daily, monthly and yearly history, a forecast, top services and usage

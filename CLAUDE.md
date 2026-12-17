@@ -128,8 +128,8 @@ it live in CrispyCabot/chrisbridewell-app-monetization
 DNS is the `chrisbridewell.dev` Route 53 zone in chrisbridewell-infrastructure
 (`infrastructure/lib/domains/`), not this repo. Subdomains such as
 `household-manager.` and `poster-editor.` are delegated from that zone to their
-own Route 53 zones. The apex and `www` reach this site through alias records
-in that zone pointing at the distribution. Changing the certificate's names replaces the
+own Route 53 zones. The apex reaches this site through an alias record in
+that zone and `www` through a CNAME, both pointing at the distribution. Changing the certificate's names replaces the
 certificate, and CloudFormation refuses to change an export another stack
 imports, so keep the old certificate and its export (`exportValue`) for one
 deploy, then remove them in a second. Until those are switched, the old GitHub Pages site keeps

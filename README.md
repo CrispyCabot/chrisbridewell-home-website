@@ -67,8 +67,8 @@ zone in chrisbridewell-infrastructure (`infrastructure/lib/domains/`):
    run's summary lists the validation CNAME records and the run stops early.
    Add them to that zone, then run Deploy by hand with "Keep waiting while the
    certificate is pending" ticked, so it waits for ACM to validate.
-2. The zone points the apex and `www` at the stack's `DistributionDomainName`
-   output.
+2. The zone points the apex (alias) and `www` (CNAME) at the stack's
+   `DistributionDomainName` output.
 
 ## Admin page setup
 

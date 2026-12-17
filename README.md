@@ -60,14 +60,15 @@ job is skipped until this one-time setup is done:
 ## Domain
 
 `chrisbridewell.dev` and `www.chrisbridewell.dev` are served by the
-distribution with an ACM certificate. DNS stays at Namecheap:
+distribution with an ACM certificate. DNS is the `chrisbridewell.dev` Route 53
+zone in chrisbridewell-infrastructure (`infrastructure/lib/domains/`):
 
 1. On the first deploy the certificate waits on DNS validation. The Deploy
    run's summary lists the validation CNAME records and the run stops early.
-   Add them at Namecheap, then run Deploy by hand with "Keep waiting while the
+   Add them to that zone, then run Deploy by hand with "Keep waiting while the
    certificate is pending" ticked, so it waits for ACM to validate.
-2. To send traffic here, point the apex at the stack's
-   `DistributionDomainName` output with an ALIAS record and `www` with a CNAME.
+2. The zone points the apex and `www` at the stack's `DistributionDomainName`
+   output.
 
 ## Admin page setup
 

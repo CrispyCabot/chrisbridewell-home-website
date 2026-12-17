@@ -110,8 +110,8 @@ it live in CrispyCabot/chrisbridewell-app-monetization
 ## Infrastructure
 
 - `HomeWebsiteCertificate`: ACM certificate for the names in
-  `infrastructure/lib/site-domain.ts`, validated by DNS records added by hand
-  at Namecheap. Deployed by CI through `.github/scripts/deploy-certificate.sh`,
+  `infrastructure/lib/site-domain.ts`, validated by DNS records in the
+  `chrisbridewell.dev` zone in chrisbridewell-infrastructure. Deployed by CI through `.github/scripts/deploy-certificate.sh`,
   which prints the validation records and skips the rest of the job while the
   certificate is pending, because CloudFormation would otherwise block.
 - `HomeWebsite`: S3 bucket (private, OAC) behind CloudFront, serving the site
@@ -125,11 +125,11 @@ it live in CrispyCabot/chrisbridewell-app-monetization
 
 ## The chrisbridewell.dev domain
 
-DNS for the apex is at Namecheap, not Route 53, and stays there. Subdomains
-such as `household-manager.` and `poster-editor.` are delegated from Namecheap
-to their own Route 53 zones and are untouched by this repo. The apex reaches
-this site through an ALIAS at Namecheap, and `www` through a CNAME, both
-pointing at the distribution. Changing the certificate's names replaces the
+DNS is the `chrisbridewell.dev` Route 53 zone in chrisbridewell-infrastructure
+(`infrastructure/lib/domains/`), not this repo. Subdomains such as
+`household-manager.` and `poster-editor.` are delegated from that zone to their
+own Route 53 zones. The apex and `www` reach this site through alias records
+in that zone pointing at the distribution. Changing the certificate's names replaces the
 certificate, and CloudFormation refuses to change an export another stack
 imports, so keep the old certificate and its export (`exportValue`) for one
 deploy, then remove them in a second. Until those are switched, the old GitHub Pages site keeps

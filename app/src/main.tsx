@@ -1,7 +1,10 @@
 import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Route, Routes } from 'react-router';
+import '@chrisbridewell/analytics/styles.css';
+import { ConsentSettingsButton } from '@chrisbridewell/analytics';
 import './styles.css';
+import { Analytics, analyticsBuiltIn } from './components/Analytics.js';
 import { Masthead } from './components/Masthead.js';
 import { About } from './routes/About.js';
 import { Copyright } from './routes/Copyright.js';
@@ -25,6 +28,7 @@ createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
       <Masthead />
+      <Analytics />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -49,6 +53,7 @@ createRoot(root).render(
         <Link to="/refunds">Refunds</Link>
         <Link to="/privacy">Privacy</Link>
         <Link to="/copyright">Copyright</Link>
+        {analyticsBuiltIn && <ConsentSettingsButton className="footer__button" />}
       </footer>
     </BrowserRouter>
   </StrictMode>,

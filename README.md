@@ -57,6 +57,10 @@ job is skipped until this one-time setup is done:
    `AWS_REGION` set to `us-east-1`.
 3. Re-run the latest Deploy workflow. Its summary shows the CloudFront URL.
 
+Google Analytics is optional: set the `GA_MEASUREMENT_ID` Actions variable to the
+GA4 web stream's `G-...` ID and the next deploy adds it behind a consent banner
+(see `packages/analytics` in chrisbridewell-infrastructure).
+
 ## Domain
 
 `chrisbridewell.dev` and `www.chrisbridewell.dev` are served by the

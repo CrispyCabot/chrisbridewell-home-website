@@ -87,6 +87,7 @@ jobs:
           VITE_USER_POOL_ID: ${{ steps.outputs.outputs.user_pool_id }}
           VITE_USER_POOL_CLIENT_ID: ${{ steps.outputs.outputs.user_pool_client_id }}
           VITE_COST_API_URL: ${{ steps.outputs.outputs.cost_api_url }}
+          VITE_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
 
       - name: Publish
         if: steps.certificate.outputs.pending != 'true'

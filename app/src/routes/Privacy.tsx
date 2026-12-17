@@ -9,7 +9,7 @@ export function Privacy() {
       <h1>Privacy Policy</h1>
 
       <section className="prose">
-        <p className="prose__meta">Effective date: December 10, 2026</p>
+        <p className="prose__meta">Effective date: December 17, 2026</p>
         <p>
           This policy covers the apps published by Christopher Bridewell at chrisbridewell.dev, on their
           websites and in their Android apps: Household Manager, Collectible Catalog, Open World Baseball
@@ -68,11 +68,9 @@ export function Privacy() {
             , including its Limited Use requirements.
           </li>
           <li>
-            Usage statistics through Google Analytics for Firebase: which screens are opened and when a few
-            kinds of action happen (a board opened or created, a task created or completed, a checklist
-            item added or checked). These events never include names, email addresses or anything typed
-            into a board. Advertising features are turned off. You can turn usage statistics off at any
-            time in Settings, Usage stats.
+            If you accept analytics, usage statistics through Google Analytics for Firebase: which screens
+            are opened and when a few kinds of action happen (a board opened or created, a task created or
+            completed, a checklist item added or checked). See <a href="#analytics">Analytics and cookies</a>.
           </li>
         </ul>
 
@@ -96,7 +94,10 @@ export function Privacy() {
             Optional catalog lookups fill items from a public reference catalog. Lookup data comes from that
             catalog, not from you.
           </li>
-          <li>Collectible Catalog does not use analytics.</li>
+          <li>
+            If you accept analytics, which screens are opened, through Google Analytics. See{' '}
+            <a href="#analytics">Analytics and cookies</a>.
+          </li>
         </ul>
 
         <h3>Open World Baseball Sim</h3>
@@ -109,7 +110,10 @@ export function Privacy() {
             The device remembers the last profile you played. Nothing else is stored on the device beyond
             normal game data.
           </li>
-          <li>Open World Baseball Sim does not use analytics.</li>
+          <li>
+            If you accept analytics, which screens are opened, through Google Analytics. See{' '}
+            <a href="#analytics">Analytics and cookies</a>.
+          </li>
         </ul>
 
         <h3>Poster Walls Editor</h3>
@@ -125,9 +129,8 @@ export function Privacy() {
             has its exact web address.
           </li>
           <li>
-            Usage statistics through Google Analytics for Firebase on the website, with advertising features
-            turned off. Analytics sets cookies on the website. You can turn usage statistics off on the
-            app's home page.
+            If you accept analytics, usage statistics through Google Analytics for Firebase. See{' '}
+            <a href="#analytics">Analytics and cookies</a>.
           </li>
           <li>
             If you buy Pro: your plan, its status and renewal date, and the customer and subscription IDs that
@@ -158,8 +161,8 @@ export function Privacy() {
             photos yourself in Google Photos.
           </li>
           <li>
-            Reminders in the Android app are notifications scheduled on your device. Photo Swiper does not
-            use analytics.
+            Reminders in the Android app are notifications scheduled on your device. If you accept analytics,
+            which screens are opened, through Google Analytics. See <a href="#analytics">Analytics and cookies</a>.
           </li>
           <li>
             Photo Swiper's use of information received from Google APIs adheres to the Google API Services
@@ -180,6 +183,39 @@ export function Privacy() {
             never by the apps.
           </li>
         </ul>
+      </section>
+
+      <section className="prose" id="analytics">
+        <h2>Analytics and cookies</h2>
+        <p>
+          This website, the apps above, AI Playground and Servers for Minecraft use Google Analytics to count which
+          screens are opened and, in some apps, how often a few kinds of action happen. It only runs after you
+          press Accept on the banner shown the first time you open a site or app. If you decline, or never
+          choose, nothing is sent to Google Analytics and no analytics cookies are set.
+        </p>
+        <ul>
+          <li>
+            What is sent: the kind of screen opened (for example "/servers/:id", never the real address or
+            ID), your device and browser type, and an approximate location that Google Analytics works out
+            from your IP address. Never names, email addresses or anything you type.
+          </li>
+          <li>
+            On the websites, Google Analytics sets <code>_ga</code> cookies that tell repeat visits apart, for up to
+            2 years. The Android apps keep a similar identifier inside the app.
+          </li>
+          <li>
+            Advertising features, Google signals and ad personalization are turned off. Google Analytics keeps
+            the data for up to 14 months.
+          </li>
+          <li>
+            You can change your choice at any time with the Cookie settings link in a site's footer or an app's
+            settings. The choice is saved on that device, for that site or app.
+          </li>
+        </ul>
+        <p>
+          The apps also keep things on your device that they need to work, such as your sign-in session, theme
+          and your analytics choice. These are not used for analytics and need no consent.
+        </p>
       </section>
 
       <section className="prose">
@@ -216,8 +252,11 @@ export function Privacy() {
             accounts, in the United States. It also sends account and reminder email.
           </li>
           <li>
-            <strong>Google Firebase</strong> delivers Household Manager's push notifications and provides
-            Google Analytics for Household Manager and Poster Walls Editor.
+            <strong>Google Firebase</strong> delivers Household Manager's push notifications.
+          </li>
+          <li>
+            <strong>Google Analytics</strong> counts screen and action statistics for the people who accept
+            analytics, through Firebase for Household Manager and Poster Walls Editor.
           </li>
           <li>
             <strong>Google Calendar</strong>, only for Household Manager households that connect it.
@@ -291,7 +330,7 @@ export function Privacy() {
       <section className="prose">
         <h2>Your choices and rights</h2>
         <ul>
-          <li>Turn off usage statistics in Household Manager's Settings or on Poster Walls Editor's home page.</li>
+          <li>Accept or decline analytics, and change that choice at any time with Cookie settings.</li>
           <li>Keep collections and projects private, or make public ones private again.</li>
           <li>
             Export: Collectible Catalog exports each collection as a CSV file, and Poster Walls Editor

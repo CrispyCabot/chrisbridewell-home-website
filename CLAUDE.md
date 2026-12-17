@@ -140,3 +140,14 @@ serving the domain.
 - `npm run typecheck`
 - `npm run build`
 - `cd infrastructure && npx cdk synth --quiet`
+
+## Analytics
+
+Google Analytics runs behind an opt-in consent banner from `@chrisbridewell/analytics`
+(chrisbridewell-infrastructure `packages/analytics`), wired in
+`app/src/components/Analytics.tsx`. It is off unless the `GA_MEASUREMENT_ID`
+Actions variable is set; the deploy passes it as `VITE_GA_MEASUREMENT_ID`.
+Only the public routes in `SCREENS` are logged, never `/admin`. The footer's
+Cookie settings button reopens the banner. The shared privacy policy's
+"Analytics and cookies" section (`#analytics`) covers every app; keep it
+current when an app's analytics change.

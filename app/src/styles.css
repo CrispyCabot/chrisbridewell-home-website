@@ -369,9 +369,27 @@ h3 {
   border-top: var(--border-width) solid var(--border);
 }
 
-.footer a {
+.footer a,
+.footer__button {
   color: var(--text-soft);
   text-decoration: none;
+}
+
+.footer__button {
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.cbc-banner {
+  --cba-accent: var(--accent);
+  --cba-accent-ink: var(--accent-ink);
+  --cba-surface: var(--surface);
+  --cba-text: var(--text);
+  --cba-border: var(--border);
+  --cba-radius: var(--radius);
 }
 
 @media (max-width: 600px) {

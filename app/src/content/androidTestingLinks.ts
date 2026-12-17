@@ -20,3 +20,9 @@ export const photoSwiperTesting: AndroidTesting = {
   optInUrl: 'https://play.google.com/apps/testing/dev.chrisbridewell.photoswiper',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.chrisbridewell.photoswiper',
 };
+
+export const posterWallsTesting: AndroidTesting = {
+  testerGroupUrl: TESTER_GROUP_URL,
+  optInUrl: 'https://play.google.com/apps/testing/dev.chrisbridewell.posterwallseditor',
+  playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.chrisbridewell.posterwallseditor',
+};

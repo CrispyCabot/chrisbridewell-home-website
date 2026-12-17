@@ -2,7 +2,12 @@ import snakeImage from '../assets/snake.png';
 import tanksImage from '../assets/tanks.png';
 import tetrisImage from '../assets/tetris.png';
 import zombieImage from '../assets/zombieGame.png';
-import { collectibleCatalogTesting, householdManagerTesting, photoSwiperTesting } from './androidTestingLinks.js';
+import {
+  collectibleCatalogTesting,
+  householdManagerTesting,
+  photoSwiperTesting,
+  posterWallsTesting,
+} from './androidTestingLinks.js';
 import type { Project } from './Project.js';
 
 export const GITHUB_URL = 'https://github.com/CrispyCabot';
@@ -33,6 +38,7 @@ export const liveApps: Project[] = [
     stack: ['React', 'Hono', 'DynamoDB', 'Lambda', 'Cognito', 'CDK'],
     liveUrl: 'https://poster-editor.chrisbridewell.dev',
     sourceUrl: `${GITHUB_URL}/poster-walls-editor`,
+    androidTesting: posterWallsTesting,
   },
   {
     name: 'Open World Baseball Sim',

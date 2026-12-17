@@ -18,7 +18,8 @@ calls is the cost report API that chrisbridewell-infrastructure owns.
   routing works on direct loads.
 - Content: `app/src/content/projects.ts`. Adding a project means adding an
   entry there; a `liveUrl` adds an "Open app" button.
-- Android pre-release: Household Manager and Collectible Catalog cards show an
+- Android pre-release: the Household Manager, Collectible Catalog, Photo Swiper
+  and Poster Walls Editor cards show an
   "Android pre-release" box with three steps: join the shared testers Google
   Group, opt in on the app's Google Play closed testing page, and install from
   its Play listing. The URLs live in

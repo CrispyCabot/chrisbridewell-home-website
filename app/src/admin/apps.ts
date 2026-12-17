@@ -41,6 +41,12 @@ export const adminApps: AdminApp[] = [
     liveUrl: 'https://photo-swiper.chrisbridewell.dev',
     sourceUrl: `${GITHUB_URL}/photo-swiper`,
   },
+  {
+    project: 'minecraft-servers',
+    name: 'Servers for Minecraft',
+    liveUrl: 'https://minecraft.chrisbridewell.dev',
+    sourceUrl: `${GITHUB_URL}/minecraft-servers`,
+  },
 ];
 
 export const UNTAGGED = '';

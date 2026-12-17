@@ -52,6 +52,14 @@ export const liveApps: Project[] = [
     androidTesting: photoSwiperTesting,
   },
   {
+    name: 'Servers for Minecraft',
+    summary:
+      'Host Minecraft Java servers that sleep when nobody is playing and start up when someone tries to join, so they only cost money while in use. Supports Paper, Fabric, Forge and NeoForge with Modrinth mods, uploaded mods and whole modpacks, with backups on every stop.',
+    stack: ['React', 'Hono', 'ECS Fargate', 'EFS', 'Route 53', 'Lambda', 'Cognito', 'CDK'],
+    liveUrl: 'https://minecraft.chrisbridewell.dev',
+    sourceUrl: `${GITHUB_URL}/minecraft-servers`,
+  },
+  {
     name: 'AI Playground',
     summary:
       'A home for small browser experiments. Its first one, City Walk, grew into Open World Baseball Sim and moved to its own site.',

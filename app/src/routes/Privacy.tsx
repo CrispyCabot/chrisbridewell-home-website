@@ -129,8 +129,13 @@ export function Privacy() {
             has its exact web address.
           </li>
           <li>
-            If you accept analytics, usage statistics through Google Analytics for Firebase. See{' '}
+            On the website, if you accept analytics, which screens are opened and how often a few kinds of
+            action happen, through Google Analytics. The Android app sends no analytics. See{' '}
             <a href="#analytics">Analytics and cookies</a>.
+          </li>
+          <li>
+            If you report a public project, the report is an email you send to <SupportEmail />, so it holds
+            your email address and what you write. A reported project can be made private by the operator.
           </li>
           <li>
             If you buy Pro: your plan, its status and renewal date, and the customer and subscription IDs that
@@ -256,7 +261,7 @@ export function Privacy() {
           </li>
           <li>
             <strong>Google Analytics</strong> counts screen and action statistics for the people who accept
-            analytics, through Firebase for Household Manager and Poster Walls Editor.
+            analytics, through Firebase for Household Manager.
           </li>
           <li>
             <strong>Google Calendar</strong>, only for Household Manager households that connect it.
@@ -333,8 +338,9 @@ export function Privacy() {
           <li>Accept or decline analytics, and change that choice at any time with Cookie settings.</li>
           <li>Keep collections and projects private, or make public ones private again.</li>
           <li>
-            Export: Collectible Catalog exports each collection as a CSV file, and Poster Walls Editor
-            exports a dimensions PDF. For a copy of anything else, email <SupportEmail />.
+            Export: Collectible Catalog exports each collection as a CSV file. Poster Walls Editor's Download
+            my data, on the Account page, gives a file with your account, plan and every project you own,
+            with uploaded images listed as links. For a copy of anything else, email <SupportEmail />.
           </li>
           <li>
             Depending on where you live, you may have the right to access, correct, delete or export your

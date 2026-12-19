@@ -9,7 +9,7 @@ export function Privacy() {
       <h1>Privacy Policy</h1>
 
       <section className="prose">
-        <p className="prose__meta">Effective date: December 17, 2026</p>
+        <p className="prose__meta">Effective date: December 19, 2026</p>
         <p>
           This policy covers the apps published by Christopher Bridewell at chrisbridewell.dev, on their
           websites and in their Android apps: Household Manager, Collectible Catalog, Open World Baseball
@@ -98,6 +98,10 @@ export function Privacy() {
             If you accept analytics, which screens are opened, through Google Analytics. See{' '}
             <a href="#analytics">Analytics and cookies</a>.
           </li>
+          <li>
+            If you send feedback or suggest a theme, the email address you enter and your message. See{' '}
+            <a href="#feedback">Feedback</a>.
+          </li>
         </ul>
 
         <h3>Open World Baseball Sim</h3>
@@ -136,6 +140,10 @@ export function Privacy() {
           <li>
             If you report a public project, the report is an email you send to <SupportEmail />, so it holds
             your email address and what you write. A reported project can be made private by the operator.
+          </li>
+          <li>
+            If you send feedback, the email address you enter and your message. See{' '}
+            <a href="#feedback">Feedback</a>.
           </li>
           <li>
             If you buy Pro: your plan, its status and renewal date, and the customer and subscription IDs that
@@ -220,6 +228,18 @@ export function Privacy() {
         <p>
           The apps also keep things on your device that they need to work, such as your sign-in session, theme
           and your analytics choice. These are not used for analytics and need no consent.
+        </p>
+      </section>
+
+      <section className="prose" id="feedback">
+        <h2>Feedback</h2>
+        <p>
+          Collectible Catalog and Poster Walls Editor have a Feedback page, and Collectible Catalog's theme
+          editor has a Suggest a theme form. What you send there is emailed to the developer with the email
+          address you enter, so a reply can come back to you, and your account ID if you are signed in. The
+          apps do not keep the message. To limit abuse, each app keeps a one-way hash of your IP address for
+          one day; the address itself is not stored. The email is kept in the developer's inbox for as long
+          as it is needed to answer you, and you can ask for it to be deleted at <SupportEmail />.
         </p>
       </section>
 

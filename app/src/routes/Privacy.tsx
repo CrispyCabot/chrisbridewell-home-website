@@ -9,7 +9,7 @@ export function Privacy() {
       <h1>Privacy Policy</h1>
 
       <section className="prose">
-        <p className="prose__meta">Effective date: December 19, 2026</p>
+        <p className="prose__meta">Effective date: December 26, 2026</p>
         <p>
           This policy covers the apps published by Christopher Bridewell at chrisbridewell.dev, on their
           websites and in their Android apps: Household Manager, Collectible Catalog, Open World Baseball
@@ -128,8 +128,12 @@ export function Privacy() {
             image is deleted once no poster uses it and when its project is deleted.
           </li>
           <li>
-            Projects are private unless you make one public. A public project, its walls and its images can
-            be seen by anyone, without signing in. An image in a private project can be opened by anyone who
+            Photos of a finished wall, if you add one. Each is resized and re-encoded like other uploads, and is
+            deleted when you remove or replace it, or when its wall or project is deleted.
+          </li>
+          <li>
+            Projects are private unless you make one public. A public project, its walls, its images and its
+            finished wall photos can be seen by anyone, without signing in. An image in a private project can be opened by anyone who
             has its exact web address.
           </li>
           <li>

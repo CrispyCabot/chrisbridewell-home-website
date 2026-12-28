@@ -86,6 +86,13 @@ export function Privacy() {
           </li>
           <li>Account settings: display name, currency and theme.</li>
           <li>
+            Without an account, your collection, its photos and your currency and theme are kept only on your
+            device, in the browser's storage on the website or in the Android app's storage, and are not sent
+            to the app's servers. Clearing the browser's or app's data deletes them. Catalog lookups send only
+            the filters you pick. If you sign in on that device, you can move the collection into your
+            account, which uploads it.
+          </li>
+          <li>
             Collections are private unless you make one public. A public collection, its items, photos and
             value history (unless you hide values) and your display name can be seen by anyone, without
             signing in.
@@ -379,7 +386,9 @@ export function Privacy() {
           <li>Accept or decline analytics, and change that choice at any time with Cookie settings.</li>
           <li>Keep collections and projects private, or make public ones private again.</li>
           <li>
-            Export: Collectible Catalog exports each collection as a CSV file. Poster Walls Editor's Download
+            Export: Collectible Catalog exports each collection as a CSV file, and its Download a backup
+            gives one file with your settings and every collection, including photos kept on your device,
+            which the app can restore. Poster Walls Editor's Download
             my data, on the Account page, gives a file with your account, plan and every project you own,
             with uploaded images listed as links. For a copy of anything else, email <SupportEmail />.
           </li>

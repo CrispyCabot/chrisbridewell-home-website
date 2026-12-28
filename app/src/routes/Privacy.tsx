@@ -124,6 +124,12 @@ export function Privacy() {
         <ul>
           <li>Your projects, walls, posters and their positions, sizes and colors.</li>
           <li>
+            You can use it without an account. Projects you make that way, with their pictures and finished wall
+            photos, are saved only in your browser, or on your phone in the Android app, and are not sent to the
+            app's servers. If you sign in and choose Move to my account, they are uploaded and handled as below.
+            Clearing the browser's or the app's data deletes them.
+          </li>
+          <li>
             Images you upload. Each upload is resized and re-encoded, and the original file is deleted. An
             image is deleted once no poster uses it and when its project is deleted.
           </li>
@@ -381,7 +387,9 @@ export function Privacy() {
           <li>
             Export: Collectible Catalog exports each collection as a CSV file. Poster Walls Editor's Download
             my data, on the Account page, gives a file with your account, plan and every project you own,
-            with uploaded images listed as links. For a copy of anything else, email <SupportEmail />.
+            with uploaded images listed as links, and its Export button saves one project with its pictures as
+            a file on your device, which Import projects reads back. For a copy of anything else, email{' '}
+            <SupportEmail />.
           </li>
           <li>
             Depending on where you live, you may have the right to access, correct, delete or export your

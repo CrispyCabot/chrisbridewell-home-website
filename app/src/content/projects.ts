@@ -14,6 +14,13 @@ export const GITHUB_URL = 'https://github.com/CrispyCabot';
 
 export const liveApps: Project[] = [
   {
+    name: 'Guitar Tuner',
+    summary:
+      'A simple chromatic guitar tuner for Android. Play a string and it shows the closest string, how many cents sharp or flat it is and which way to turn the peg, in standard, drop D, half step down, open G or DADGAD tuning. The microphone is analyzed on the phone and nothing is recorded.',
+    stack: ['React', 'Capacitor', 'Android', 'Web Audio'],
+    sourceUrl: `${GITHUB_URL}/guitar-tuner`,
+  },
+  {
     name: 'Collectible Catalog',
     summary:
       'Catalog anything you collect, from dolls and bobbleheads to cards and guitars. Mark what you own and what you are hunting for, add your own fields, theme each collection, share it publicly, and fill a collection from a lookup such as every Monster High doll ever released.',
@@ -76,13 +83,6 @@ export const liveApps: Project[] = [
 ];
 
 export const earlierProjects: Project[] = [
-  {
-    name: 'Guitar Tuner',
-    summary:
-      'A simple chromatic guitar tuner for Android. Play a string and it shows the closest string, how many cents sharp or flat it is and which way to turn the peg, in standard, drop D, half step down, open G or DADGAD tuning. The microphone is analyzed on the phone and nothing is recorded.',
-    stack: ['React', 'Capacitor', 'Android', 'Web Audio'],
-    sourceUrl: `${GITHUB_URL}/guitar-tuner`,
-  },
   {
     name: 'Zombie Survival',
     summary:

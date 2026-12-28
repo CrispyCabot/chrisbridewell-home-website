@@ -190,8 +190,8 @@ export function Privacy() {
         <h3 id="guitar-tuner">Guitar Tuner</h3>
         <ul>
           <li>
-            Guitar Tuner has no account and stores nothing about you. It keeps only your analytics choice on
-            your device.
+            Guitar Tuner has no account and stores nothing about you on any server. It keeps the tunings you
+            add, the tuning you last chose and your analytics choice on your device.
           </li>
           <li>
             It uses your phone's microphone while the tuner is on, to hear the note you play. The sound is

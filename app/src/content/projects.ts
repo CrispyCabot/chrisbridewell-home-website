@@ -77,6 +77,13 @@ export const liveApps: Project[] = [
 
 export const earlierProjects: Project[] = [
   {
+    name: 'Guitar Tuner',
+    summary:
+      'A simple chromatic guitar tuner for Android. Play a string and it shows the closest string, how many cents sharp or flat it is and which way to turn the peg, in standard, drop D, half step down, open G or DADGAD tuning. The microphone is analyzed on the phone and nothing is recorded.',
+    stack: ['React', 'Capacitor', 'Android', 'Web Audio'],
+    sourceUrl: `${GITHUB_URL}/guitar-tuner`,
+  },
+  {
     name: 'Zombie Survival',
     summary:
       'A 2D survival game built with Python and pygame. Waves of zombies with random behavior, and a shop between waves for buying new weapons.',

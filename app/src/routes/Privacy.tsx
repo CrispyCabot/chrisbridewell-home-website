@@ -9,11 +9,11 @@ export function Privacy() {
       <h1>Privacy Policy</h1>
 
       <section className="prose">
-        <p className="prose__meta">Effective date: December 26, 2026</p>
+        <p className="prose__meta">Effective date: December 28, 2026</p>
         <p>
           This policy covers the apps published by Christopher Bridewell at chrisbridewell.dev, on their
           websites and in their Android apps: Household Manager, Collectible Catalog, Open World Baseball
-          Sim, Poster Walls Editor and Photo Swiper. It explains what each app collects, why, who processes it, and how
+          Sim, Poster Walls Editor and Photo Swiper, and the Guitar Tuner Android app. It explains what each app collects, why, who processes it, and how
           to delete it.
         </p>
         <p>
@@ -184,6 +184,23 @@ export function Privacy() {
           <li>
             Photo Swiper's use of information received from Google APIs adheres to the Google API Services
             User Data Policy, including the Limited Use requirements.
+          </li>
+        </ul>
+
+        <h3 id="guitar-tuner">Guitar Tuner</h3>
+        <ul>
+          <li>
+            Guitar Tuner has no account and stores nothing about you. It keeps only your analytics choice on
+            your device.
+          </li>
+          <li>
+            It uses your phone's microphone while the tuner is on, to hear the note you play. The sound is
+            analyzed on your phone as it comes in and is never recorded, saved or sent anywhere. The
+            microphone stops when you press Stop or leave the app.
+          </li>
+          <li>
+            If you accept analytics, that the tuner screen was opened, through Google Analytics. See{' '}
+            <a href="#analytics">Analytics and cookies</a>.
           </li>
         </ul>
 

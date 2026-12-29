@@ -9,7 +9,7 @@ export function Privacy() {
       <h1>Privacy Policy</h1>
 
       <section className="prose">
-        <p className="prose__meta">Effective date: December 28, 2026</p>
+        <p className="prose__meta">Effective date: December 29, 2026</p>
         <p>
           This policy covers the apps published by Christopher Bridewell at chrisbridewell.dev, on their
           websites and in their Android apps: Household Manager, Collectible Catalog, Open World Baseball
@@ -412,8 +412,10 @@ export function Privacy() {
         <h2>Security</h2>
         <p>
           All traffic to the apps is encrypted with HTTPS. Data is encrypted at rest by AWS. Passwords are
-          handled by Amazon Cognito and are never seen by the apps. Only the apps' own servers can read your
-          data.
+          handled by Amazon Cognito and are never seen by the apps. The developer can access account data when
+          needed to provide support, fix problems, keep the apps secure or meet legal requirements, and does
+          not look at it otherwise. Access to the servers and database is limited to the developer and
+          protected with multi-factor sign-in.
         </p>
       </section>
 

@@ -11,13 +11,26 @@ Mirrors household-manager and poster-walls-editor: an npm workspaces repo with
 GitHub Actions through an OIDC role. The site is static; the only API it
 calls is the cost report API that chrisbridewell-infrastructure owns.
 
-- Routes: `/` (intro, live apps, earlier projects), `/about`, `/links`
+- Routes: `/` (intro, live apps, earlier projects), `/projects/:slug` (demo
+  pages, see below), `/about`, `/links`
   (bookmarks, from `app/src/content/bookmarks.ts`), `/privacy`, `/terms`,
   `/refunds` and `/copyright` (see "Legal pages" below), and a catch-all
   not-found page, plus the unlinked `/admin` page (see below). CloudFront rewrites 403/404 to `index.html` so client
   routing works on direct loads.
 - Content: `app/src/content/projects.ts`. Adding a project means adding an
-  entry there; a `liveUrl` adds an "Open app" button.
+  entry there; a `liveUrl` adds an "Open app" button and a `sourceUrl` a
+  "Source" button (leave it out for a private repo).
+- Demo projects: an app nobody else can use (Calorie Counter) gets a
+  `demoPath` instead of a `liveUrl`, and its card's "See the demo" button opens
+  `/projects/<slug>` on this site (`routes/ProjectDemoPage.tsx`, lazy-loaded).
+  The page's text, features and screens come from a `ProjectDemo` in
+  `app/src/content/demos/`, listed in `projectDemos.ts`. Each screen is a static
+  HTML snapshot of the real app, rendered with sample data, shown by
+  `components/ScreenPreview.tsx` inside a shadow root with the app's own
+  stylesheet (`app.css` beside the snapshots: the app's CSS with `:root` as
+  `:host`, `body` as `.screen` and its dark colours fixed), so the two
+  stylesheets don't clash. Snapshots don't respond to clicks. To refresh them,
+  render the app's routes to HTML again with sample data and replace the files.
 - Android pre-release: the Household Manager, Collectible Catalog, Photo Swiper
   and Poster Walls Editor cards show an
   "Android pre-release" box with three steps: join the shared testers Google

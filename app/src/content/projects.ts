@@ -14,6 +14,13 @@ export const GITHUB_URL = 'https://github.com/CrispyCabot';
 
 export const liveApps: Project[] = [
   {
+    name: 'Calorie Counter',
+    summary:
+      'A private tracker of calories and protein per day, with targets from your goal that adjust for yesterday and for what your Garmin says you burned, saved meals with sides, meal prep logged by the bowl, and a connector so Claude can estimate a photo of a meal and log it. Invite only, so this opens a demo.',
+    stack: ['React', 'Hono', 'DynamoDB', 'Lambda', 'Cognito', 'Capacitor', 'MCP'],
+    demoPath: '/projects/calorie-counter',
+  },
+  {
     name: 'Guitar Tuner',
     summary:
       'A simple chromatic guitar tuner for Android. Play a string and it shows the closest string, how many cents sharp or flat it is and which way to turn the peg, in standard, drop D, half step down, open G, DADGAD or tunings you add and name yourself. The microphone is analyzed on the phone and nothing is recorded.',

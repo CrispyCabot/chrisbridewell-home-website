@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import type { ProjectCardProps } from './ProjectCardProps.js';
 import { AndroidTestingLinks } from './AndroidTestingLinks.js';
 import { ExternalLink } from './ExternalLink.js';
@@ -23,9 +24,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
               Open app
             </ExternalLink>
           )}
-          <ExternalLink className="btn-secondary" href={project.sourceUrl}>
-            Source
-          </ExternalLink>
+          {project.demoPath !== undefined && (
+            <Link className="btn-primary" to={project.demoPath}>
+              See the demo
+            </Link>
+          )}
+          {project.sourceUrl !== undefined && (
+            <ExternalLink className="btn-secondary" href={project.sourceUrl}>
+              Source
+            </ExternalLink>
+          )}
         </div>
       </div>
     </article>

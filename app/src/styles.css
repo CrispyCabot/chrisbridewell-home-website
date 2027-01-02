@@ -415,3 +415,47 @@ h3 {
     padding-top: 28px;
   }
 }
+
+/* --- project demos ---------------------------------------------------- */
+
+.demo__note {
+  margin: 0;
+  max-width: 620px;
+  font-weight: 600;
+}
+
+.demo__screens {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+
+.demo__screen {
+  flex: 0 0 360px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-snap-align: start;
+}
+
+.demo__screen figcaption {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.phone {
+  height: 720px;
+  overflow-y: auto;
+  border: 6px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 420px) {
+  .demo__screen {
+    flex-basis: 86vw;
+  }
+}

@@ -20,6 +20,7 @@ import { ExternalLink } from './components/ExternalLink.js';
 applyTheme(savedTheme());
 
 const AdminRoute = lazy(() => import('./admin/AdminRoute.js'));
+const ProjectDemoPage = lazy(() => import('./routes/ProjectDemoPage.js'));
 
 const root = document.getElementById('root');
 if (!root) throw new Error('#root not found');
@@ -37,6 +38,14 @@ createRoot(root).render(
         <Route path="/terms" element={<Terms />} />
         <Route path="/refunds" element={<Refunds />} />
         <Route path="/copyright" element={<Copyright />} />
+        <Route
+          path="/projects/:slug"
+          element={
+            <Suspense fallback={<p className="page">Loading…</p>}>
+              <ProjectDemoPage />
+            </Suspense>
+          }
+        />
         <Route
           path="/admin"
           element={

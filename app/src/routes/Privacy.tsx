@@ -9,7 +9,7 @@ export function Privacy() {
       <h1>Privacy Policy</h1>
 
       <section className="prose">
-        <p className="prose__meta">Effective date: December 29, 2026</p>
+        <p className="prose__meta">Effective date: January 2, 2027</p>
         <p>
           This policy covers the apps published by Christopher Bridewell at chrisbridewell.dev, on their
           websites and in their Android apps: Household Manager, Collectible Catalog, Open World Baseball
@@ -217,6 +217,33 @@ export function Privacy() {
           </li>
         </ul>
 
+        <h3 id="calorie-counter">Calorie Counter</h3>
+        <ul>
+          <li>
+            Calorie Counter is invite only: only accounts the developer adds can use it. It does not use
+            Google Analytics.
+          </li>
+          <li>
+            Your profile for working out targets: sex, birth date, height, activity level, goal, units, time
+            zone and any targets you set yourself.
+          </li>
+          <li>
+            The food you log (name, meal, date, time, calories and protein), your saved meals and their sides,
+            meals you are partway through, and the weights you enter.
+          </li>
+          <li>
+            If you connect Garmin Connect, the personal API key you create in Garmin, stored encrypted, and
+            the daily summaries Garmin returns for your account. The app uses their calories burned; the
+            summary it keeps can also hold other figures Garmin includes, such as steps and heart rate.
+            Disconnecting in Settings or deleting your account deletes the key. Garmin's own privacy policy
+            covers what Garmin does with your data.
+          </li>
+          <li>
+            Reminders in the Android app are notifications scheduled on your device and are not sent to the
+            app's servers.
+          </li>
+        </ul>
+
         <h3>Every app</h3>
         <ul>
           <li>
@@ -235,7 +262,7 @@ export function Privacy() {
       <section className="prose" id="analytics">
         <h2>Analytics and cookies</h2>
         <p>
-          This website, the apps above, AI Playground and Servers for Minecraft use Google Analytics to count which
+          This website, the apps above except Calorie Counter, AI Playground and Servers for Minecraft use Google Analytics to count which
           screens are opened and, in some apps, how often a few kinds of action happen. It only runs after you
           press Accept on the banner shown the first time you open a site or app. If you decline, or never
           choose, nothing is sent to Google Analytics and no analytics cookies are set.
@@ -322,6 +349,10 @@ export function Privacy() {
           </li>
           <li>
             <strong>Google Photos</strong>, only for Photo Swiper users who connect it.
+          </li>
+          <li>
+            <strong>Garmin Connect</strong>, only for Calorie Counter users who connect it. The app reads from
+            Garmin and sends Garmin nothing but the key.
           </li>
           <li>
             <strong>Paddle.com</strong> sells paid plans as the Merchant of Record and processes payments,

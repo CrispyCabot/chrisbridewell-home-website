@@ -19,7 +19,7 @@ through the shared Cognito pool and needs the `admin` group.
 | `infrastructure/` | AWS CDK: S3 bucket, CloudFront, deploy role, admin sign-in client |
 | `design/`         | VectorCraft source for the favicon           |
 
-Content lives in `app/src/content/` (`projects.ts`, `bookmarks.ts`).
+Content lives in `app/src/content/` (`projects.ts`, `bookmarks.ts`, and `demos/` for the demo pages of private apps at `/projects/<slug>`).
 
 ## Stack
 

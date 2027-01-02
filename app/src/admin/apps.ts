@@ -47,6 +47,12 @@ export const adminApps: AdminApp[] = [
     liveUrl: 'https://minecraft.chrisbridewell.dev',
     sourceUrl: `${GITHUB_URL}/minecraft-servers`,
   },
+  {
+    project: 'calorie-counter',
+    name: 'Calorie Counter',
+    liveUrl: 'https://calorie-counter.chrisbridewell.dev',
+    sourceUrl: `${GITHUB_URL}/calorie-counter`,
+  },
 ];
 
 export const UNTAGGED = '';
